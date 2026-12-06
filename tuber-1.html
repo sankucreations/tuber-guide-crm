@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tuber 1 | TUBER GUIDE</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script async src="https://cse.google.com/cse.js?cx=224ea61dc41454bd7"></script>
+
 <style>
 * {
     margin: 0;
@@ -74,6 +78,7 @@ body {
 
 .main {
     flex: 1;
+    min-width: 0;
     padding: 35px;
 }
 
@@ -82,68 +87,19 @@ body {
     margin-bottom: 30px;
 }
 
-.search-area {
-    min-height: 65vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+.search-container {
+    background: #ffffff;
+    color: #202124;
+    border-radius: 10px;
+    min-height: 500px;
+    padding: 25px;
 }
 
-.google-title {
-    font-size: 58px;
-    font-weight: bold;
-    letter-spacing: -3px;
-    margin-bottom: 30px;
-}
-
-.google-title span:nth-child(1) { color: #4285F4; }
-.google-title span:nth-child(2) { color: #EA4335; }
-.google-title span:nth-child(3) { color: #FBBC05; }
-.google-title span:nth-child(4) { color: #4285F4; }
-.google-title span:nth-child(5) { color: #34A853; }
-.google-title span:nth-child(6) { color: #EA4335; }
-
-.search-box {
-    width: 100%;
-    max-width: 620px;
-    display: flex;
-    align-items: center;
-    border: 1px solid #555555;
-    border-radius: 35px;
-    background: #181818;
-    padding: 6px 8px 6px 20px;
-}
-
-.search-box input {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    font-size: 16px;
-    padding: 12px 5px;
-}
-
-.search-box input::placeholder {
-    color: #999999;
-}
-
-.search-btn {
-    background: #e50914;
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 12px 23px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.search-btn:hover {
-    background: #b20710;
+/* Google Search Interface */
+.gsc-control-cse {
+    background: #ffffff !important;
+    border: none !important;
+    padding: 10px !important;
 }
 
 @media(max-width: 650px) {
@@ -166,16 +122,8 @@ body {
         padding: 22px 14px;
     }
 
-    .google-title {
-        font-size: 43px;
-    }
-
-    .search-box {
-        padding-left: 13px;
-    }
-
-    .search-btn {
-        padding: 11px 14px;
+    .search-container {
+        padding: 10px;
     }
 }
 </style>
@@ -186,6 +134,7 @@ body {
 <div class="layout">
 
     <aside class="sidebar">
+
         <div class="logo">TUBER GUIDE</div>
 
         <nav class="menu">
@@ -194,39 +143,20 @@ body {
             <a href="tuber-2.html">Tuber 2</a>
             <a href="#" class="logout" id="logoutBtn">Logout</a>
         </nav>
+
     </aside>
 
     <main class="main">
 
         <h1 class="page-title">Tuber 1</h1>
 
-        <section class="search-area">
-
-            <div class="google-title">
-                <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
-            </div>
-
-            <form class="search-box" id="searchForm">
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search Google..."
-                    autocomplete="off"
-                    required
-                >
-
-                <button type="submit" class="search-btn">
-                    Search
-                </button>
-            </form>
-
-        </section>
+        <div class="search-container">
+            <div class="gcse-search"></div>
+        </div>
 
     </main>
 
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL = "https://dhvmpzipfbdjndqxkhji.supabase.co";
@@ -246,18 +176,6 @@ async function checkLogin() {
 }
 
 checkLogin();
-
-document.getElementById("searchForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const query = document.getElementById("searchInput").value.trim();
-
-    if (!query) return;
-
-    const googleURL = "https://www.google.com/search?q=" + encodeURIComponent(query);
-
-    window.open(googleURL, "_blank", "noopener,noreferrer");
-});
 
 document.getElementById("logoutBtn").addEventListener("click", async function(event) {
     event.preventDefault();
