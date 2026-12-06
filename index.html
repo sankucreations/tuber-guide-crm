@@ -1,4 +1,13 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUBER GUIDE | CRM Portal</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 * {
     margin: 0;
@@ -56,7 +65,6 @@ body {
     color: #ffffff;
     font-size: 27px;
     margin-bottom: 9px;
-    font-weight: 700;
 }
 
 .login-heading p {
@@ -132,7 +140,6 @@ input:focus {
     font-weight: bold;
     cursor: pointer;
     margin-top: 8px;
-    transition: background 0.2s ease;
 }
 
 .login-btn:hover {
@@ -158,7 +165,6 @@ input:focus {
     margin-top: 32px;
 }
 
-    
 @media (max-width: 480px) {
     .login-container {
         padding: 35px 24px;
@@ -169,3 +175,129 @@ input:focus {
     }
 }
 </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="brand">
+        <h1>TUBER GUIDE</h1>
+        <p>BUSINESS MANAGEMENT SYSTEM</p>
+    </div>
+
+    <div class="login-heading">
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your CRM portal.</p>
+    </div>
+
+    <form id="loginForm">
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+                autocomplete="username"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+
+            <div class="password-wrap">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                >SHOW</button>
+            </div>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+            Sign In
+        </button>
+
+        <div id="message" role="status" aria-live="polite"></div>
+
+    </form>
+
+    <div class="footer">
+        TUBER GUIDE CRM Portal
+    </div>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://dhvmpzipfbdjndqxkhji.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO";
+
+const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const loginForm = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+const message = document.getElementById("message");
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", function () {
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.textContent = "HIDE";
+    } else {
+        passwordInput.type = "password";
+        togglePassword.textContent = "SHOW";
+    }
+});
+
+loginForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = passwordInput.value;
+
+    message.textContent = "Signing in...";
+    message.style.color = "#aaaaaa";
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "Please wait...";
+
+    try {
+        const { data, error } = await client.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        message.textContent = "Login successful! Authentication verified.";
+        message.style.color = "#4caf50";
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.style.color = "#ff5252";
+
+    } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In";
+    }
+});
+</script>
+
+</body>
+</html>
