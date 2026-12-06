@@ -285,14 +285,15 @@ loginForm.addEventListener("submit", async function (event) {
             throw error;
         }
 
-        message.textContent = "Login successful! Authentication verified.";
+        message.textContent = "Login successful! Opening dashboard...";
         message.style.color = "#4caf50";
+
+        window.location.replace("dashboard.html");
 
     } catch (error) {
         message.textContent = error.message;
         message.style.color = "#ff5252";
 
-    } finally {
         loginBtn.disabled = false;
         loginBtn.textContent = "Sign In";
     }
