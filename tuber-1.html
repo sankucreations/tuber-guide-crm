@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuber 1 | TUBER GUIDE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #080808;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #111111;
+    padding: 28px 16px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #292929;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #e50914;
+    letter-spacing: 1px;
+    padding: 0 12px;
+    margin-bottom: 45px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #cccccc;
+    padding: 15px 14px;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.menu a:hover {
+    background: #292929;
+    color: white;
+}
+
+.menu a.active {
+    background: #e50914;
+    color: white;
+}
+
+.logout {
+    margin-top: auto;
+    color: #ff7777 !important;
+}
+
+.main {
+    flex: 1;
+    padding: 35px;
+}
+
+.page-title {
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
+.search-area {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.google-title {
+    font-size: 58px;
+    font-weight: bold;
+    letter-spacing: -3px;
+    margin-bottom: 30px;
+}
+
+.google-title span:nth-child(1) { color: #4285F4; }
+.google-title span:nth-child(2) { color: #EA4335; }
+.google-title span:nth-child(3) { color: #FBBC05; }
+.google-title span:nth-child(4) { color: #4285F4; }
+.google-title span:nth-child(5) { color: #34A853; }
+.google-title span:nth-child(6) { color: #EA4335; }
+
+.search-box {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #555555;
+    border-radius: 35px;
+    background: #181818;
+    padding: 6px 8px 6px 20px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    padding: 12px 5px;
+}
+
+.search-box input::placeholder {
+    color: #999999;
+}
+
+.search-btn {
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 23px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: #b20710;
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 145px;
+        padding: 22px 9px;
+    }
+
+    .logo {
+        font-size: 16px;
+        padding: 0 5px;
+    }
+
+    .menu a {
+        font-size: 13px;
+        padding: 13px 9px;
+    }
+
+    .main {
+        padding: 22px 14px;
+    }
+
+    .google-title {
+        font-size: 43px;
+    }
+
+    .search-box {
+        padding-left: 13px;
+    }
+
+    .search-btn {
+        padding: 11px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">TUBER GUIDE</div>
+
+        <nav class="menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="tuber-1.html" class="active">Tuber 1</a>
+            <a href="tuber-2.html">Tuber 2</a>
+            <a href="#" class="logout" id="logoutBtn">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <h1 class="page-title">Tuber 1</h1>
+
+        <section class="search-area">
+
+            <div class="google-title">
+                <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+            </div>
+
+            <form class="search-box" id="searchForm">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search Google..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="search-btn">
+                    Search
+                </button>
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://dhvmpzipfbdjndqxkhji.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO";
+
+const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+async function checkLogin() {
+    const { data, error } = await client.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.replace("index.html");
+    }
+}
+
+checkLogin();
+
+document.getElementById("searchForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const query = document.getElementById("searchInput").value.trim();
+
+    if (!query) return;
+
+    const googleURL = "https://www.google.com/search?q=" + encodeURIComponent(query);
+
+    window.open(googleURL, "_blank", "noopener,noreferrer");
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+        alert("Logout failed: " + error.message);
+        return;
+    }
+
+    window.location.replace("index.html");
+});
+</script>
+
+</body>
+</html>
