@@ -4,175 +4,276 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TUBER GUIDE | CRM Portal</title>
+<title>TUBER GUIDE | Login</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root {
+  --navy: #071b35;
+  --navy2: #102d4c;
+  --teal: #08a6b8;
+  --teal2: #087f9d;
+  --white: #ffffff;
+  --muted: #718096;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-    background:
-        radial-gradient(ellipse at top, #292929 0%, transparent 55%),
-        linear-gradient(135deg, #050505, #151515 55%, #080808);
-    color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at 15% 20%, #153b60 0, transparent 35%),
+    linear-gradient(135deg, #06162c, #102b49);
 }
 
 .login-container {
-    width: 100%;
-    max-width: 430px;
-    background: rgba(27, 27, 27, 0.97);
-    padding: 45px 38px;
-    border-radius: 12px;
-    border: 1px solid #383838;
-    box-shadow: 0 25px 80px rgba(0,0,0,0.65);
+  width: 100%;
+  max-width: 1050px;
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 43% 57%;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0,0,0,.35);
 }
 
-.brand {
-    text-align: center;
-    margin-bottom: 38px;
+.brand-panel {
+  background: linear-gradient(150deg, #06172e, #103c60);
+  color: white;
+  padding: 55px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
-.brand h1 {
-    color: #e50914;
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: 2px;
+.logo {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: #ed1c24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  font-size: 38px;
+  color: white;
 }
 
-.brand p {
-    color: #aaaaaa;
-    font-size: 11px;
-    margin-top: 10px;
-    letter-spacing: 3px;
+.brand-name {
+  font-size: 35px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
-.login-heading {
-    margin-bottom: 28px;
+.brand-name span {
+  color: #16c5d4;
 }
 
-.login-heading h2 {
-    color: #ffffff;
-    font-size: 27px;
-    margin-bottom: 9px;
+.brand-subtitle {
+  margin-top: 12px;
+  color: #d6e7f4;
+  font-size: 13px;
+  letter-spacing: 2px;
 }
 
-.login-heading p {
-    color: #a5a5a5;
-    font-size: 14px;
+.brand-description {
+  margin-top: 55px;
+  color: #d3e4f2;
+  line-height: 1.8;
+  font-size: 16px;
 }
 
-.form-group {
-    margin-bottom: 22px;
+.brand-description strong {
+  display: block;
+  color: #21c4d3;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.login-panel {
+  padding: 65px 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-panel h1 {
+  font-size: 31px;
+  color: #10233d;
+  margin-bottom: 9px;
+}
+
+.login-panel .subtitle {
+  color: #8290a1;
+  margin-bottom: 35px;
+  font-size: 14px;
 }
 
 label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #dddddd;
-    margin-bottom: 10px;
+  display: block;
+  color: #33445c;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
-input {
-    width: 100%;
-    padding: 15px;
-    background: #333333;
-    border: 1px solid #555555;
-    border-radius: 6px;
-    color: #ffffff;
-    font-size: 14px;
-    outline: none;
+.input-group {
+  margin-bottom: 21px;
 }
 
-input::placeholder {
-    color: #aaaaaa;
+.input-box {
+  width: 100%;
+  height: 49px;
+  border: 1px solid #d9e1eb;
+  border-radius: 8px;
+  padding: 0 15px;
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
 }
 
-input:focus {
-    border-color: #e50914;
-    box-shadow: 0 0 0 2px rgba(229,9,20,0.18);
+.input-box:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(8,166,184,.1);
 }
 
 .password-wrap {
-    position: relative;
+  position: relative;
 }
 
 .password-wrap input {
-    padding-right: 75px;
+  padding-right: 65px;
 }
 
-.toggle-password {
-    position: absolute;
-    right: 13px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
-    background: none;
-    color: #eeeeee;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
+.show-password {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--teal2);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
 }
 
-.toggle-password:hover {
-    color: #e50914;
+.login-button {
+  width: 100%;
+  height: 49px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  background: linear-gradient(90deg, #078ca8, #08b4bd);
+  cursor: pointer;
+  transition: .2s;
 }
 
-.login-btn {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 6px;
-    background: #e50914;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
+.login-button:hover {
+  opacity: .9;
+  transform: translateY(-1px);
 }
 
-.login-btn:hover {
-    background: #b20710;
+.login-button:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
-.login-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #9aa5b3;
+  font-size: 12px;
+  margin: 25px 0;
 }
 
-#message {
-    margin-top: 18px;
-    font-size: 13px;
-    text-align: center;
-    line-height: 1.5;
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  background: #e2e7ee;
+  flex: 1;
+}
+
+.google-button {
+  height: 49px;
+  border: 1px solid #d9e1eb;
+  background: white;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #34445b;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.google-button:hover {
+  background: #f6f9fc;
+}
+
+.google-icon {
+  font-size: 20px;
+  font-weight: bold;
+  color: #4285f4;
+}
+
+.message {
+  margin-top: 18px;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.5;
+  min-height: 20px;
 }
 
 .footer {
-    text-align: center;
-    color: #777777;
-    font-size: 11px;
-    margin-top: 32px;
+  text-align: center;
+  margin-top: 38px;
+  color: #9ba6b3;
+  font-size: 11px;
 }
 
-@media (max-width: 480px) {
-    .login-container {
-        padding: 35px 24px;
-    }
+@media(max-width: 750px) {
+  body {
+    padding: 15px;
+  }
 
-    .brand h1 {
-        font-size: 29px;
-    }
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    padding: 35px 20px;
+  }
+
+  .brand-description {
+    margin-top: 20px;
+  }
+
+  .login-panel {
+    padding: 40px 25px;
+  }
+
+  .brand-name {
+    font-size: 29px;
+  }
 }
 </style>
 </head>
@@ -181,122 +282,171 @@ input:focus {
 
 <div class="login-container">
 
-    <div class="brand">
-        <h1>TUBER GUIDE</h1>
-        <p>BUSINESS MANAGEMENT SYSTEM</p>
+  <section class="brand-panel">
+
+    <div class="logo">▶</div>
+
+    <div class="brand-name">
+      TUBER <span>GUIDE</span>
     </div>
 
-    <div class="login-heading">
-        <h2>Welcome Back</h2>
-        <p>Sign in to access your CRM portal.</p>
+    <div class="brand-subtitle">
+      YOUR YOUTUBE MANAGEMENT PORTAL
     </div>
+
+    <div class="brand-description">
+      <strong>Explore. Learn. Grow.</strong>
+      Your YouTube journey starts here!
+    </div>
+
+  </section>
+
+  <section class="login-panel">
+
+    <h1>Welcome Back!</h1>
+    <p class="subtitle">Login to continue to TUBER GUIDE</p>
 
     <form id="loginForm">
 
-        <div class="form-group">
-            <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter your email"
-                required
-                autocomplete="username"
-            >
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input
+          class="input-box"
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          autocomplete="username"
+          required>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+
+        <div class="password-wrap">
+          <input
+            class="input-box"
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required>
+
+          <button
+            type="button"
+            class="show-password"
+            id="togglePassword">
+            SHOW
+          </button>
         </div>
+      </div>
 
-        <div class="form-group">
-            <label for="password">Password</label>
-
-            <div class="password-wrap">
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter your password"
-                    required
-                    autocomplete="current-password"
-                >
-
-                <button
-                    type="button"
-                    class="toggle-password"
-                    id="togglePassword"
-                >SHOW</button>
-            </div>
-        </div>
-
-        <button type="submit" class="login-btn" id="loginBtn">
-            Sign In
-        </button>
-
-        <div id="message" role="status" aria-live="polite"></div>
+      <button class="login-button" id="loginButton" type="submit">
+        Login
+      </button>
 
     </form>
 
+    <div class="divider">OR</div>
+
+    <button class="google-button" id="googleButton" type="button">
+      <span class="google-icon">G</span>
+      Continue with Google
+    </button>
+
+    <div class="message" id="message"></div>
+
     <div class="footer">
-        TUBER GUIDE CRM Portal
+      © 2026 TUBER GUIDE. All rights reserved.
     </div>
+
+  </section>
 
 </div>
 
 <script>
 const SUPABASE_URL = "https://dhvmpzipfbdjndqxkhji.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO";
 
-const client = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
-const loginForm = document.getElementById("loginForm");
-const loginBtn = document.getElementById("loginBtn");
 const message = document.getElementById("message");
-const passwordInput = document.getElementById("password");
-const togglePassword = document.getElementById("togglePassword");
+const loginButton = document.getElementById("loginButton");
 
-togglePassword.addEventListener("click", function () {
-    if (passwordInput.type === "password") {
-        passwordInput.type = "text";
-        togglePassword.textContent = "HIDE";
-    } else {
-        passwordInput.type = "password";
-        togglePassword.textContent = "SHOW";
-    }
+function showMessage(text, color = "#d93025") {
+  message.style.color = color;
+  message.textContent = text;
+}
+
+// Check existing login
+(async function checkSession() {
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("dashboard.html");
+  }
+})();
+
+// Show / hide password
+document.getElementById("togglePassword").addEventListener("click", () => {
+  const password = document.getElementById("password");
+  const button = document.getElementById("togglePassword");
+
+  if (password.type === "password") {
+    password.type = "text";
+    button.textContent = "HIDE";
+  } else {
+    password.type = "password";
+    button.textContent = "SHOW";
+  }
 });
 
-loginForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
+// Email and password login
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = passwordInput.value;
+  loginButton.disabled = true;
+  loginButton.textContent = "Please wait...";
+  showMessage("");
 
-    message.textContent = "Signing in...";
-    message.style.color = "#aaaaaa";
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-    loginBtn.disabled = true;
-    loginBtn.textContent = "Please wait...";
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
 
-    try {
-        const { data, error } = await client.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
+  if (error) {
+    showMessage(error.message);
+    loginButton.disabled = false;
+    loginButton.textContent = "Login";
+    return;
+  }
 
-        if (error) {
-            throw error;
-        }
+  showMessage("Login successful. Redirecting...", "#078c65");
 
-        message.textContent = "Login successful! Opening dashboard...";
-        message.style.color = "#4caf50";
+  window.location.replace("dashboard.html");
+});
 
-        window.location.replace("dashboard.html");
+// Google sign-in
+document.getElementById("googleButton").addEventListener("click", async () => {
+  showMessage("Connecting to Google...", "#087f9d");
 
-    } catch (error) {
-        message.textContent = error.message;
-        message.style.color = "#ff5252";
-
-        loginBtn.disabled = false;
-        loginBtn.textContent = "Sign In";
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin + "/dashboard.html",
+      scopes: "openid email profile"
     }
+  });
+
+  if (error) {
+    showMessage(error.message);
+  }
 });
 </script>
 
