@@ -1,13 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TUBER GUIDE | CRM Login</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 * {
     margin: 0;
@@ -16,81 +7,93 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #09182f, #123b60);
-    padding: 20px;
+    padding: 25px;
+    background:
+        radial-gradient(ellipse at top, #292929 0%, transparent 55%),
+        linear-gradient(135deg, #050505, #151515 55%, #080808);
+    color: #ffffff;
 }
 
 .login-container {
     width: 100%;
-    max-width: 420px;
-    background: #ffffff;
-    padding: 42px 35px;
-    border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    max-width: 430px;
+    background: rgba(27, 27, 27, 0.97);
+    padding: 45px 38px;
+    border-radius: 12px;
+    border: 1px solid #383838;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.65);
 }
 
 .brand {
     text-align: center;
-    margin-bottom: 32px;
+    margin-bottom: 38px;
 }
 
 .brand h1 {
-    color: #123b60;
-    font-size: 30px;
+    color: #e50914;
+    font-size: 34px;
+    font-weight: 900;
     letter-spacing: 2px;
 }
 
 .brand p {
-    color: #738096;
-    font-size: 12px;
-    margin-top: 9px;
-    letter-spacing: 2px;
+    color: #aaaaaa;
+    font-size: 11px;
+    margin-top: 10px;
+    letter-spacing: 3px;
 }
 
 .login-heading {
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
 .login-heading h2 {
-    color: #172b45;
-    font-size: 23px;
-    margin-bottom: 8px;
+    color: #ffffff;
+    font-size: 27px;
+    margin-bottom: 9px;
+    font-weight: 700;
 }
 
 .login-heading p {
-    color: #788397;
+    color: #a5a5a5;
     font-size: 14px;
 }
 
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 label {
     display: block;
     font-size: 13px;
     font-weight: 600;
-    color: #34445b;
-    margin-bottom: 9px;
+    color: #dddddd;
+    margin-bottom: 10px;
 }
 
 input {
     width: 100%;
-    padding: 14px;
-    border: 1px solid #dce2eb;
-    border-radius: 8px;
+    padding: 15px;
+    background: #333333;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    color: #ffffff;
     font-size: 14px;
     outline: none;
 }
 
+input::placeholder {
+    color: #aaaaaa;
+}
+
 input:focus {
-    border-color: #087f9d;
-    box-shadow: 0 0 0 3px rgba(8,127,157,0.10);
+    border-color: #e50914;
+    box-shadow: 0 0 0 2px rgba(229,9,20,0.18);
 }
 
 .password-wrap {
@@ -108,27 +111,32 @@ input:focus {
     transform: translateY(-50%);
     border: none;
     background: none;
-    color: #087f9d;
+    color: #eeeeee;
     cursor: pointer;
     font-size: 12px;
     font-weight: bold;
+}
+
+.toggle-password:hover {
+    color: #e50914;
 }
 
 .login-btn {
     width: 100%;
     padding: 15px;
     border: none;
-    border-radius: 8px;
-    background: #087f9d;
-    color: white;
+    border-radius: 6px;
+    background: #e50914;
+    color: #ffffff;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 5px;
+    margin-top: 8px;
+    transition: background 0.2s ease;
 }
 
 .login-btn:hover {
-    background: #06677f;
+    background: #b20710;
 }
 
 .login-btn:disabled {
@@ -145,145 +153,18 @@ input:focus {
 
 .footer {
     text-align: center;
-    color: #99a2b0;
+    color: #777777;
     font-size: 11px;
-    margin-top: 30px;
+    margin-top: 32px;
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 35px 24px;
+    }
+
+    .brand h1 {
+        font-size: 29px;
+    }
 }
 </style>
-</head>
-
-<body>
-
-<div class="login-container">
-
-    <div class="brand">
-        <h1>TUBER GUIDE</h1>
-        <p>CRM MANAGEMENT PORTAL</p>
-    </div>
-
-    <div class="login-heading">
-        <h2>Welcome Back</h2>
-        <p>Sign in to access your account.</p>
-    </div>
-
-    <form id="loginForm">
-
-        <div class="form-group">
-            <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter your email address"
-                required
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="password">Password</label>
-
-            <div class="password-wrap">
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter your password"
-                    required
-                >
-
-                <button
-                    type="button"
-                    class="toggle-password"
-                    id="togglePassword"
-                >SHOW</button>
-            </div>
-        </div>
-
-        <button type="submit" class="login-btn" id="loginBtn">
-            SIGN IN
-        </button>
-
-        <div id="message" role="status" aria-live="polite"></div>
-
-    </form>
-
-    <div class="footer">
-        © 2026 TUBER GUIDE. All Rights Reserved.
-    </div>
-
-</div>
-
-<script>
-
-// SUPABASE CONNECTION DETAILS
-
-const SUPABASE_URL = "https://dhvmpzipfbdjndqxkhji.supabase.co/rest/v1/";
-const SUPABASE_KEY = "sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO";
-
-const client = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-// SHOW / HIDE PASSWORD
-
-document.getElementById("togglePassword").addEventListener("click", function () {
-
-    const password = document.getElementById("password");
-
-    if (password.type === "password") {
-        password.type = "text";
-        this.textContent = "HIDE";
-    } else {
-        password.type = "password";
-        this.textContent = "SHOW";
-    }
-
-});
-
-// LOGIN FUNCTION
-
-document.getElementById("loginForm").addEventListener("submit", async function (event) {
-
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    const message = document.getElementById("message");
-    const loginBtn = document.getElementById("loginBtn");
-
-    message.style.color = "#087f9d";
-    message.textContent = "Signing in...";
-
-    loginBtn.disabled = true;
-
-    try {
-
-        const { data, error } = await client.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
-
-        if (error) {
-            throw error;
-        }
-
-        message.style.color = "green";
-        message.textContent = "Login successful! Authentication verified.";
-
-    } catch (error) {
-
-        message.style.color = "#d93025";
-        message.textContent = error.message;
-
-    } finally {
-
-        loginBtn.disabled = false;
-
-    }
-
-});
-
-</script>
-
-</body>
-</html>
