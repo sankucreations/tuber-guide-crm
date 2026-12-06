@@ -4,275 +4,573 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TUBER GUIDE | Login</title>
+<title>TUBER GUIDE | Creator Management</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --navy: #071b35;
-  --navy2: #102d4c;
-  --teal: #08a6b8;
-  --teal2: #087f9d;
-  --white: #ffffff;
-  --muted: #718096;
+  --bg: #07101f;
+  --panel: #0d192b;
+  --red: #ed2634;
+  --red-light: #ff4854;
+  --text: #f7f9fc;
+  --muted: #8997aa;
+  --line: rgba(255,255,255,.10);
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
 }
 
 body {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  background:
-    radial-gradient(circle at 15% 20%, #153b60 0, transparent 35%),
-    linear-gradient(135deg, #06162c, #102b49);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
 }
 
-.login-container {
-  width: 100%;
-  max-width: 1050px;
-  min-height: 570px;
-  display: grid;
-  grid-template-columns: 43% 57%;
-  background: white;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 25px 70px rgba(0,0,0,.35);
+body::before {
+  content: "";
+  position: fixed;
+  width: 650px;
+  height: 650px;
+  top: -300px;
+  left: -170px;
+  border-radius: 50%;
+  background: rgba(237,38,52,.12);
+  filter: blur(100px);
+  pointer-events: none;
 }
 
-.brand-panel {
-  background: linear-gradient(150deg, #06172e, #103c60);
-  color: white;
-  padding: 55px 38px;
+body::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  bottom: -280px;
+  right: -100px;
+  border-radius: 50%;
+  background: rgba(12,102,165,.13);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.page {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
-.logo {
-  width: 76px;
-  height: 76px;
-  border-radius: 20px;
-  background: #ed1c24;
+.topbar {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  background: linear-gradient(145deg, #ff4550, #d91626);
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 25px;
-  font-size: 38px;
-  color: white;
+  box-shadow: 0 7px 25px rgba(237,38,52,.25);
+}
+
+.brand-icon svg {
+  width: 20px;
+  fill: white;
 }
 
 .brand-name {
-  font-size: 35px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: .7px;
 }
 
 .brand-name span {
-  color: #16c5d4;
+  color: var(--red-light);
 }
 
-.brand-subtitle {
-  margin-top: 12px;
-  color: #d6e7f4;
-  font-size: 13px;
-  letter-spacing: 2px;
+.top-right {
+  color: #9ba9bb;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
-.brand-description {
-  margin-top: 55px;
-  color: #d3e4f2;
-  line-height: 1.8;
-  font-size: 16px;
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  max-width: 1350px;
+  width: 100%;
+  margin: auto;
+  padding: 55px 7%;
+  gap: 75px;
+  align-items: center;
 }
 
-.brand-description strong {
+.left {
+  padding: 20px 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ff7b83;
+  background: rgba(237,38,52,.09);
+  border: 1px solid rgba(237,38,52,.2);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  background: #ff4b56;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ff4b56;
+}
+
+.hero-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(48px, 5.5vw, 76px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -3px;
+  margin-top: 30px;
+}
+
+.hero-title .highlight {
   display: block;
-  color: #21c4d3;
-  font-size: 23px;
-  margin-bottom: 8px;
+  color: var(--red-light);
 }
 
-.login-panel {
-  padding: 65px 70px;
+.hero-description {
+  color: #9aa8ba;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 470px;
+  margin-top: 25px;
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+  margin-top: 42px;
+  max-width: 480px;
+}
+
+.feature {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  color: #d7e0eb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.feature-icon {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid var(--line);
+  color: #ff6872;
+  font-size: 15px;
+}
+
+.preview-card {
+  margin-top: 45px;
+  max-width: 470px;
+  padding: 19px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 20px 55px rgba(0,0,0,.15);
+}
+
+.preview-top {
+  display: flex;
+  justify-content: space-between;
+  color: #9cabbc;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.preview-status {
+  color: #65d6a3;
+  font-size: 10px;
+}
+
+.preview-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 19px;
+}
+
+.preview-label {
+  color: #8797aa;
+  font-size: 11px;
+}
+
+.preview-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.preview-bars {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  height: 43px;
+}
+
+.preview-bars span {
+  width: 7px;
+  border-radius: 4px;
+  background: linear-gradient(to top, #d91e31, #ff6872);
+}
+
+.right {
+  display: flex;
   justify-content: center;
 }
 
-.login-panel h1 {
-  font-size: 31px;
-  color: #10233d;
-  margin-bottom: 9px;
-}
-
-.login-panel .subtitle {
-  color: #8290a1;
-  margin-bottom: 35px;
-  font-size: 14px;
-}
-
-label {
-  display: block;
-  color: #33445c;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.input-group {
-  margin-bottom: 21px;
-}
-
-.input-box {
+.login-card {
   width: 100%;
-  height: 49px;
-  border: 1px solid #d9e1eb;
-  border-radius: 8px;
-  padding: 0 15px;
-  font-size: 14px;
-  outline: none;
-  transition: .2s;
+  max-width: 450px;
+  padding: 43px;
+  border-radius: 23px;
+  background: linear-gradient(145deg, rgba(20,35,56,.96), rgba(11,23,40,.98));
+  border: 1px solid rgba(255,255,255,.11);
+  box-shadow: 0 30px 90px rgba(0,0,0,.38);
+  position: relative;
+  overflow: hidden;
 }
 
-.input-box:focus {
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(8,166,184,.1);
+.login-card::before {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  top: -120px;
+  right: -80px;
+  background: rgba(237,38,52,.17);
+  filter: blur(65px);
+  border-radius: 50%;
 }
 
-.password-wrap {
+.card-heading {
   position: relative;
 }
 
-.password-wrap input {
-  padding-right: 65px;
+.card-heading h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 29px;
+  font-weight: 700;
 }
 
-.show-password {
+.card-heading p {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.form {
+  margin-top: 35px;
+  position: relative;
+}
+
+.field {
+  margin-bottom: 21px;
+}
+
+.field label {
+  display: block;
+  color: #d5deea;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 53px;
+  padding: 0 16px 0 45px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 10px;
+  color: white;
+  font-size: 13px;
+  outline: none;
+  transition: .25s;
+}
+
+.input-wrap input::placeholder {
+  color: #66758a;
+}
+
+.input-wrap input:focus {
+  border-color: rgba(255,72,84,.75);
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 0 0 3px rgba(237,38,52,.09);
+}
+
+.field-icon {
   position: absolute;
-  right: 13px;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7f8fa4;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.toggle {
+  position: absolute;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
   border: none;
+  color: #ff707a;
   background: transparent;
-  color: var(--teal2);
   cursor: pointer;
-  font-size: 12px;
-  font-weight: bold;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.password-input {
+  padding-right: 65px !important;
 }
 
 .login-button {
   width: 100%;
-  height: 49px;
+  height: 53px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
+  margin-top: 5px;
+  background: linear-gradient(100deg, #e91e31, #ff4653);
   color: white;
-  font-weight: bold;
-  font-size: 15px;
-  background: linear-gradient(90deg, #078ca8, #08b4bd);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .3px;
   cursor: pointer;
-  transition: .2s;
+  box-shadow: 0 10px 28px rgba(237,38,52,.2);
+  transition: .25s;
 }
 
 .login-button:hover {
-  opacity: .9;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 35px rgba(237,38,52,.32);
 }
 
 .login-button:disabled {
   opacity: .6;
   cursor: wait;
+  transform: none;
 }
 
 .divider {
   display: flex;
   align-items: center;
-  gap: 14px;
-  color: #9aa5b3;
-  font-size: 12px;
-  margin: 25px 0;
+  gap: 15px;
+  color: #718096;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 27px 0;
 }
 
 .divider::before,
 .divider::after {
   content: "";
   height: 1px;
-  background: #e2e7ee;
+  background: rgba(255,255,255,.1);
   flex: 1;
 }
 
 .google-button {
-  height: 49px;
-  border: 1px solid #d9e1eb;
-  background: white;
-  border-radius: 8px;
-  font-weight: bold;
-  color: #34445b;
-  cursor: pointer;
+  width: 100%;
+  height: 52px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.045);
+  color: #e7edf5;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
 }
 
 .google-button:hover {
-  background: #f6f9fc;
+  background: rgba(255,255,255,.09);
+  border-color: rgba(255,255,255,.25);
 }
 
-.google-icon {
+.google-logo {
+  font-family: Arial, sans-serif;
   font-size: 20px;
-  font-weight: bold;
+  font-weight: 800;
   color: #4285f4;
 }
 
 .message {
-  margin-top: 18px;
-  font-size: 13px;
-  text-align: center;
-  line-height: 1.5;
   min-height: 20px;
+  margin-top: 17px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.footer {
+.card-footer {
   text-align: center;
-  margin-top: 38px;
-  color: #9ba6b3;
+  margin-top: 27px;
+  padding-top: 21px;
+  border-top: 1px solid var(--line);
+  color: #728198;
   font-size: 11px;
 }
 
-@media(max-width: 750px) {
-  body {
-    padding: 15px;
+.bottom {
+  min-height: 67px;
+  border-top: 1px solid var(--line);
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #77869a;
+  font-size: 11px;
+}
+
+.bottom-links {
+  display: flex;
+  gap: 25px;
+}
+
+@media(max-width: 950px) {
+  .main {
+    gap: 35px;
+    padding: 45px 5%;
   }
 
-  .login-container {
+  .login-card {
+    padding: 32px;
+  }
+
+  .hero-title {
+    font-size: 55px;
+  }
+}
+
+@media(max-width: 760px) {
+  .topbar {
+    height: 70px;
+    padding: 0 22px;
+  }
+
+  .top-right {
+    display: none;
+  }
+
+  .main {
     grid-template-columns: 1fr;
+    padding: 38px 20px;
+    gap: 35px;
   }
 
-  .brand-panel {
-    padding: 35px 20px;
+  .left {
+    text-align: center;
   }
 
-  .brand-description {
-    margin-top: 20px;
+  .hero-title {
+    font-size: 49px;
+    letter-spacing: -2px;
   }
 
-  .login-panel {
-    padding: 40px 25px;
+  .hero-description {
+    margin: 20px auto 0;
+    font-size: 14px;
   }
 
-  .brand-name {
-    font-size: 29px;
+  .feature-list {
+    margin: 30px auto 0;
+    text-align: left;
+  }
+
+  .preview-card {
+    display: none;
+  }
+
+  .right {
+    width: 100%;
+  }
+
+  .login-card {
+    max-width: 480px;
+    padding: 30px 23px;
+  }
+
+  .bottom {
+    padding: 20px;
+    gap: 12px;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media(max-width: 390px) {
+  .feature-list {
+    grid-template-columns: 1fr;
+    max-width: 220px;
+  }
+
+  .hero-title {
+    font-size: 42px;
   }
 }
 </style>
@@ -280,93 +578,188 @@ label {
 
 <body>
 
-<div class="login-container">
+<div class="page">
 
-  <section class="brand-panel">
-
-    <div class="logo">▶</div>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </div>
 
     <div class="brand-name">
       TUBER <span>GUIDE</span>
     </div>
+  </div>
 
-    <div class="brand-subtitle">
-      YOUR YOUTUBE MANAGEMENT PORTAL
+  <div class="top-right">
+    Creator Management Platform
+  </div>
+</header>
+
+<main class="main">
+
+  <section class="left">
+
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      YOUR CREATOR JOURNEY STARTS HERE
     </div>
 
-    <div class="brand-description">
-      <strong>Explore. Learn. Grow.</strong>
-      Your YouTube journey starts here!
+    <h1 class="hero-title">
+      Your Channel.
+      <span class="highlight">Your Growth.</span>
+      One Platform.
+    </h1>
+
+    <p class="hero-description">
+      Discover videos, manage your YouTube presence
+      and explore your channel performance through
+      one unified creator management platform.
+    </p>
+
+    <div class="feature-list">
+
+      <div class="feature">
+        <div class="feature-icon">▶</div>
+        YouTube Integration
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">⌕</div>
+        Smart Video Search
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">▥</div>
+        Channel Analytics
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">♧</div>
+        Creator Network
+      </div>
+
+    </div>
+
+    <div class="preview-card">
+
+      <div class="preview-top">
+        <span>Platform Overview</span>
+        <span class="preview-status">● PLATFORM ACCESS</span>
+      </div>
+
+      <div class="preview-bottom">
+
+        <div>
+          <div class="preview-label">One platform. Multiple possibilities.</div>
+          <div class="preview-value">Explore. Learn. Grow.</div>
+        </div>
+
+        <div class="preview-bars">
+          <span style="height:15px"></span>
+          <span style="height:23px"></span>
+          <span style="height:30px"></span>
+          <span style="height:22px"></span>
+          <span style="height:39px"></span>
+          <span style="height:29px"></span>
+          <span style="height:43px"></span>
+        </div>
+
+      </div>
+
     </div>
 
   </section>
 
-  <section class="login-panel">
+  <section class="right">
 
-    <h1>Welcome Back!</h1>
-    <p class="subtitle">Login to continue to TUBER GUIDE</p>
+    <div class="login-card">
 
-    <form id="loginForm">
-
-      <div class="input-group">
-        <label for="email">Email Address</label>
-        <input
-          class="input-box"
-          type="email"
-          id="email"
-          placeholder="Enter your email"
-          autocomplete="username"
-          required>
+      <div class="card-heading">
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your TUBER GUIDE workspace.</p>
       </div>
 
-      <div class="input-group">
-        <label for="password">Password</label>
+      <form class="form" id="loginForm">
 
-        <div class="password-wrap">
-          <input
-            class="input-box"
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required>
+        <div class="field">
+          <label for="email">EMAIL ADDRESS</label>
 
-          <button
-            type="button"
-            class="show-password"
-            id="togglePassword">
-            SHOW
-          </button>
+          <div class="input-wrap">
+            <span class="field-icon">✉</span>
+            <input
+              id="email"
+              type="email"
+              placeholder="Enter your email address"
+              autocomplete="username"
+              required>
+          </div>
         </div>
-      </div>
 
-      <button class="login-button" id="loginButton" type="submit">
-        Login
+        <div class="field">
+          <label for="password">PASSWORD</label>
+
+          <div class="input-wrap">
+            <span class="field-icon">▣</span>
+            <input
+              id="password"
+              class="password-input"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required>
+
+            <button class="toggle" type="button" id="togglePassword">
+              SHOW
+            </button>
+          </div>
+        </div>
+
+        <button class="login-button" id="loginButton" type="submit">
+          Sign In to TUBER GUIDE →
+        </button>
+
+      </form>
+
+      <div class="divider">OR CONTINUE WITH</div>
+
+      <button class="google-button" id="googleButton" type="button">
+        <span class="google-logo">G</span>
+        Continue with Google
       </button>
 
-    </form>
+      <div class="message" id="message"></div>
 
-    <div class="divider">OR</div>
+      <div class="card-footer">
+        Secure account access · TUBER GUIDE
+      </div>
 
-    <button class="google-button" id="googleButton" type="button">
-      <span class="google-icon">G</span>
-      Continue with Google
-    </button>
-
-    <div class="message" id="message"></div>
-
-    <div class="footer">
-      © 2026 TUBER GUIDE. All rights reserved.
     </div>
 
   </section>
+
+</main>
+
+<footer class="bottom">
+  <span>© 2026 TUBER GUIDE. All rights reserved.</span>
+
+  <div class="bottom-links">
+    <span>Creator First</span>
+    <span>Secure Access</span>
+    <span>Explore · Learn · Grow</span>
+  </div>
+</footer>
 
 </div>
 
 <script>
-const SUPABASE_URL = "https://dhvmpzipfbdjndqxkhji.supabase.co";
+const SUPABASE_URL =
+  "https://dhvmpzipfbdjndqxkhji.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO";
+const SUPABASE_KEY =
+  "sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -376,65 +769,61 @@ const supabaseClient = window.supabase.createClient(
 const message = document.getElementById("message");
 const loginButton = document.getElementById("loginButton");
 
-function showMessage(text, color = "#d93025") {
+function showMessage(text, color = "#ff707a") {
   message.style.color = color;
   message.textContent = text;
 }
 
-// Check existing login
+// Existing session check
 (async function checkSession() {
-  const { data } = await supabaseClient.auth.getSession();
+  const { data, error } = await supabaseClient.auth.getSession();
 
-  if (data.session) {
+  if (!error && data.session) {
     window.location.replace("dashboard.html");
   }
 })();
 
-// Show / hide password
+// Password visibility
 document.getElementById("togglePassword").addEventListener("click", () => {
   const password = document.getElementById("password");
-  const button = document.getElementById("togglePassword");
+  const toggle = document.getElementById("togglePassword");
 
-  if (password.type === "password") {
-    password.type = "text";
-    button.textContent = "HIDE";
-  } else {
-    password.type = "password";
-    button.textContent = "SHOW";
-  }
+  password.type = password.type === "password" ? "text" : "password";
+  toggle.textContent = password.type === "password" ? "SHOW" : "HIDE";
 });
 
-// Email and password login
+// Email login
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   loginButton.disabled = true;
-  loginButton.textContent = "Please wait...";
+  loginButton.textContent = "Signing in...";
   showMessage("");
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  try {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  if (error) {
+    if (error) throw error;
+
+    showMessage("Access granted. Opening your workspace...", "#65d6a3");
+    window.location.replace("dashboard.html");
+
+  } catch (error) {
     showMessage(error.message);
     loginButton.disabled = false;
-    loginButton.textContent = "Login";
-    return;
+    loginButton.textContent = "Sign In to TUBER GUIDE →";
   }
-
-  showMessage("Login successful. Redirecting...", "#078c65");
-
-  window.location.replace("dashboard.html");
 });
 
 // Google sign-in
 document.getElementById("googleButton").addEventListener("click", async () => {
-  showMessage("Connecting to Google...", "#087f9d");
+  showMessage("Connecting to Google...", "#9db9dc");
 
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: "google",
