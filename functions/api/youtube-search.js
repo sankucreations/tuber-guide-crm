@@ -1,3 +1,4 @@
+
 export async function onRequest(context) {
   const { request, env } = context;
 
@@ -9,6 +10,7 @@ export async function onRequest(context) {
 
   const url = new URL(request.url);
   const query = url.searchParams.get("q");
+  const pageToken = url.searchParams.get("pageToken");
 
   if (!query || !query.trim()) {
     return Response.json(
@@ -29,13 +31,19 @@ export async function onRequest(context) {
       "https://www.googleapis.com/youtube/v3/search"
     );
 
-    youtubeUrl.search = new URLSearchParams({
+    const params = {
       part: "snippet",
       type: "video",
       maxResults: "12",
       q: query.trim(),
       key: env.YOUTUBE_API_KEY
-    });
+    };
+
+    if (pageToken) {
+      params.pageToken = pageToken;
+    }
+
+    youtubeUrl.search = new URLSearchParams(params);
 
     const response = await fetch(youtubeUrl.toString());
     const data = await response.json();
@@ -50,7 +58,9 @@ export async function onRequest(context) {
     }
 
     return Response.json({
-      items: data.items || []
+      items: data.items || [],
+      nextPageToken: data.nextPageToken || null,
+      prevPageToken: data.prevPageToken || null
     });
 
   } catch (error) {
