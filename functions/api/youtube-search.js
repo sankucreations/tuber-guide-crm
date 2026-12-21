@@ -60,9 +60,10 @@ export async function onRequest(context) {
     return Response.json({
       items: data.items || [],
       nextPageToken: data.nextPageToken || null,
-      prevPageToken: data.prevPageToken || null
+      prevPageToken: data.prevPageToken || null,
+      pageInfo: data.pageInfo || {}
     });
-
+    
   } catch (error) {
     return Response.json(
       { error: "Unable to connect to YouTube." },
