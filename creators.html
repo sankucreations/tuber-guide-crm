@@ -20,213 +20,712 @@
   --red2:#ff4854;
   --text:#f7f9fc;
   --muted:#8997aa;
-  --border:rgba(255,255,255,.08);
-  --green:#31c48d;
+  --border:rgba(255,255,255,.09);
+  --green:#65d6a3;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:'DM Sans',sans-serif;min-height:100vh;
+
+* {
+  box-sizing:border-box;
 }
-.sidebar{
-  width:258px;position:fixed;inset:0 auto 0 0;
-  padding:27px 18px;background:linear-gradient(180deg,#0a1729,#071322);
-  border-right:1px solid var(--border);z-index:5;
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
 }
-.brand{
-  font:800 23px 'Outfit',sans-serif;letter-spacing:1px;
-  padding:8px 12px 32px;
+
+/* SIDEBAR */
+
+.sidebar {
+  width:258px;
+  min-width:258px;
+  height:100vh;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:100;
+  background:linear-gradient(180deg,#0b192d,#071322);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  transition:transform .3s ease;
 }
-.brand span{color:var(--red)}
-.nav-label{
-  color:#63738a;font-size:11px;font-weight:700;
-  letter-spacing:1.5px;padding:0 12px;margin:15px 0 10px;
+
+.brand {
+  height:85px;
+  padding:0 25px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
 }
-.nav a{
-  display:flex;align-items:center;gap:12px;padding:13px 14px;
-  color:#a9b5c5;text-decoration:none;border-radius:10px;
-  margin:5px 0;font-size:14px;font-weight:600;
+
+.brand-icon {
+  width:39px;
+  height:39px;
+  border-radius:11px;
+  background:linear-gradient(145deg,#ff4550,#d91626);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 20px rgba(237,38,52,.22);
+  flex-shrink:0;
 }
-.nav a:hover,.nav a.active{
-  background:linear-gradient(100deg,rgba(237,38,52,.20),rgba(237,38,52,.04));
-  color:white;border:1px solid rgba(237,38,52,.18);
+
+.brand-icon svg {
+  width:18px;
+  fill:white;
 }
-.nav a.active{border-left:3px solid var(--red)}
-.main{margin-left:258px;padding:35px 40px;max-width:1600px}
-.topline{color:var(--muted);font-size:13px;margin-bottom:12px}
-h1{font:700 30px 'Outfit',sans-serif;margin:0}
-.subtitle{color:var(--muted);margin-top:8px;font-size:14px}
-.header{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:20px;margin-bottom:30px;
+
+.brand-name {
+  font-family:'Outfit',sans-serif;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:.5px;
 }
-.btn{
-  border:0;border-radius:9px;padding:12px 18px;
+
+.brand-name span {
+  color:#ff4854;
+}
+
+.sidebar-label {
+  padding:30px 25px 13px;
+  font-size:10px;
+  color:#64758c;
+  font-weight:700;
+  letter-spacing:1.7px;
+}
+
+.nav {
+  padding:0 13px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.nav-link {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 14px;
+  border-radius:9px;
+  color:#9aa8ba;
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.nav-link:hover {
+  background:rgba(255,255,255,.055);
+  color:white;
+}
+
+.nav-link.active {
+  background:linear-gradient(100deg,rgba(237,38,52,.22),rgba(237,38,52,.07));
+  color:#ff7a83;
+  border:1px solid rgba(237,38,52,.15);
+}
+
+.nav-icon {
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding:17px 13px 22px;
+  border-top:1px solid var(--border);
+}
+
+.user-mini {
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:9px;
+}
+
+.avatar {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ed2634,#8f1826);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:13px;
+  flex-shrink:0;
+}
+
+.user-info {
+  min-width:0;
+}
+
+.user-info strong {
+  display:block;
+  font-size:12px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.user-info span {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.logout {
+  width:100%;
+  padding:12px 14px;
+  border:1px solid rgba(237,38,52,.18);
+  border-radius:9px;
+  background:rgba(237,38,52,.07);
+  color:#ff7780;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  text-align:left;
+}
+
+.logout:hover {
+  background:rgba(237,38,52,.15);
+}
+
+/* MOBILE OVERLAY */
+
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:90;
+  backdrop-filter:blur(3px);
+}
+
+/* MAIN CONTENT */
+
+.main {
+  margin-left:258px;
+  padding:35px 40px;
+  max-width:1600px;
+}
+
+.topline {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:12px;
+}
+
+h1 {
+  font:700 30px 'Outfit',sans-serif;
+  margin:0;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin-top:8px;
+  font-size:14px;
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:30px;
+}
+
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
   background:linear-gradient(120deg,var(--red),#c91829);
-  color:white;font-weight:700;cursor:pointer;font-size:13px;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  font-size:13px;
 }
-.btn.secondary{background:#26374e;border:1px solid var(--border)}
-.btn:hover{filter:brightness(1.12)}
-.stats{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;margin-bottom:26px;
+
+.btn.secondary {
+  background:#26374e;
+  border:1px solid var(--border);
 }
-.stat,.section{
+
+.btn:hover {
+  filter:brightness(1.12);
+}
+
+.btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+/* STATISTICS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin-bottom:26px;
+}
+
+.stat,
+.section {
   background:linear-gradient(145deg,#14243a,#0e1b2e);
-  border:1px solid var(--border);border-radius:15px;
+  border:1px solid var(--border);
+  border-radius:15px;
   box-shadow:0 12px 35px rgba(0,0,0,.12);
 }
-.stat{padding:22px}
-.stat-label{font-size:13px;color:var(--muted)}
-.stat-value{font:700 30px 'Outfit',sans-serif;margin-top:12px}
-.stat-mark{color:var(--red);font-size:12px;margin-top:5px}
-.section{padding:24px;margin-bottom:22px}
-.section-head{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:15px;margin-bottom:20px;flex-wrap:wrap;
+
+.stat {
+  padding:22px;
 }
-h2{font:600 19px 'Outfit',sans-serif;margin:0}
-.form-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
+
+.stat-label {
+  font-size:13px;
+  color:var(--muted);
 }
-.field label{
-  display:block;color:#aab6c6;font-size:12px;
-  margin-bottom:8px;font-weight:600;
+
+.stat-value {
+  font:700 30px 'Outfit',sans-serif;
+  margin-top:12px;
 }
-.field input,.search{
-  width:100%;padding:13px 14px;border-radius:9px;
-  border:1px solid #293b53;background:#091629;color:white;
-  font:14px 'DM Sans',sans-serif;outline:none;
+
+.stat-mark {
+  color:var(--red);
+  font-size:12px;
+  margin-top:5px;
 }
-.field input:focus,.search:focus{border-color:var(--red)}
-.form-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.message{font-size:13px;margin-top:14px;color:var(--muted)}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th{
-  text-align:left;color:#8291a6;font-size:11px;
-  letter-spacing:1px;text-transform:uppercase;
-  padding:13px 12px;border-bottom:1px solid var(--border);
+
+/* CREATOR FORM AND TABLE */
+
+.section {
+  padding:24px;
+  margin-bottom:22px;
 }
-td{padding:16px 12px;border-bottom:1px solid var(--border);font-size:13px}
-td small{color:var(--muted)}
-.status{
-  display:inline-block;padding:5px 10px;border-radius:20px;
-  font-size:11px;font-weight:700;
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
 }
-.status.active{background:rgba(49,196,141,.12);color:#49d7a0}
-.status.inactive{background:rgba(255,255,255,.08);color:#aab6c6}
-.action{
-  background:#26374e;border:1px solid var(--border);
-  color:#eaf0f8;border-radius:7px;padding:7px 10px;
-  cursor:pointer;font-size:11px;margin:2px;
+
+h2 {
+  font:600 19px 'Outfit',sans-serif;
+  margin:0;
 }
-.action:hover{border-color:var(--red)}
-.empty{text-align:center;padding:35px;color:var(--muted)}
-.hidden{display:none!important}
-.mobile-menu{display:none}
-@media(max-width:850px){
-  .sidebar{transform:translateX(-100%);transition:.25s}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0;padding:25px 18px}
-  .mobile-menu{display:inline-block;margin-bottom:20px}
-  .stats{grid-template-columns:1fr}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
 }
-@media(max-width:550px){
-  .form-grid{grid-template-columns:1fr}
-  .header{align-items:flex-start;flex-direction:column}
-  h1{font-size:26px}
-  .section{padding:17px}
+
+.field label {
+  display:block;
+  color:#aab6c6;
+  font-size:12px;
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+.field input,
+.search {
+  width:100%;
+  padding:13px 14px;
+  border-radius:9px;
+  border:1px solid #293b53;
+  background:#091629;
+  color:white;
+  font:14px 'DM Sans',sans-serif;
+  outline:none;
+}
+
+.field input:focus,
+.search:focus {
+  border-color:var(--red);
+}
+
+.form-actions {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.message {
+  font-size:13px;
+  margin-top:14px;
+  color:var(--muted);
+}
+
+.table-wrap {
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th {
+  text-align:left;
+  color:#8291a6;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:13px 12px;
+  border-bottom:1px solid var(--border);
+}
+
+td {
+  padding:16px 12px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+td small {
+  color:var(--muted);
+}
+
+.status {
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.status.active {
+  background:rgba(49,196,141,.12);
+  color:#49d7a0;
+}
+
+.status.inactive {
+  background:rgba(255,255,255,.08);
+  color:#aab6c6;
+}
+
+.action {
+  background:#26374e;
+  border:1px solid var(--border);
+  color:#eaf0f8;
+  border-radius:7px;
+  padding:7px 10px;
+  cursor:pointer;
+  font-size:11px;
+  margin:2px;
+}
+
+.action:hover {
+  border-color:var(--red);
+}
+
+.empty {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
+
+.hidden {
+  display:none!important;
+}
+
+/* MOBILE MENU BUTTON */
+
+.mobile-menu {
+  display:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+  .sidebar {
+    transform:translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform:translateX(0);
+  }
+
+  .overlay.show {
+    display:block;
+  }
+
+  .main {
+    margin-left:0;
+    padding:25px 18px;
+    width:100%;
+  }
+
+  .mobile-menu {
+    display:inline-block;
+    margin-bottom:20px;
+  }
+
+  .stats {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:550px) {
+
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .header {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  h1 {
+    font-size:26px;
+  }
+
+  .section {
+    padding:17px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- SIDEBAR -->
+
+<div class="overlay" id="overlay"></div>
+
 <aside class="sidebar" id="sidebar">
-  <div class="brand">TUBER <span>GUIDE</span></div>
-  <div class="nav-label">WORKSPACE</div>
+
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </div>
+
+    <div class="brand-name">
+      TUBER <span>GUIDE</span>
+    </div>
+  </div>
+
+  <div class="sidebar-label">WORKSPACE</div>
+
   <nav class="nav">
-    <a href="dashboard.html">▦ Dashboard</a>
-    <a href="dashboard.html#youtube">▶ YouTube</a>
-    <a href="dashboard.html#analytics">◷ Analytics</a>
-    <a href="dashboard.html#channels">▣ Managed Channels</a>
-    <a href="creators.html" class="active">♙ Creator Management</a>
-    <a href="dashboard.html#settings">⚙ Settings</a>
-    <a href="#" id="logoutLink">↪ Logout</a>
+
+    <a class="nav-link" href="dashboard.html">
+      <span class="nav-icon">▦</span>
+      Dashboard
+    </a>
+
+    <a class="nav-link" href="dashboard.html#youtube">
+      <span class="nav-icon">▶</span>
+      YouTube
+    </a>
+
+    <a class="nav-link" href="dashboard.html#analytics">
+      <span class="nav-icon">▥</span>
+      Analytics
+    </a>
+
+    <a class="nav-link" href="dashboard.html#managed-channels">
+      <span class="nav-icon">♧</span>
+      Managed Channels
+    </a>
+
+    <a class="nav-link active" href="creators.html">
+      <span class="nav-icon">♙</span>
+      Creator Management
+    </a>
+
   </nav>
+
+  <div class="sidebar-label">PREFERENCES</div>
+
+  <nav class="nav">
+
+    <a class="nav-link" href="dashboard.html#settings">
+      <span class="nav-icon">⚙</span>
+      Settings
+    </a>
+
+  </nav>
+
+  <div class="sidebar-bottom">
+
+    <div class="user-mini">
+
+      <div class="avatar" id="sidebarAvatar">U</div>
+
+      <div class="user-info">
+        <strong id="sidebarName">Loading...</strong>
+        <span>Account</span>
+      </div>
+
+    </div>
+
+    <button class="logout" id="logoutLink">
+      ↪ &nbsp; Logout
+    </button>
+
+  </div>
+
 </aside>
 
+<!-- MAIN CONTENT -->
+
 <main class="main">
-  <button class="btn secondary mobile-menu" id="menuBtn">☰ Menu</button>
+
+  <button class="btn secondary mobile-menu" id="menuBtn">
+    ☰ Menu
+  </button>
 
   <div class="header">
+
     <div>
       <div class="topline">TUBER GUIDE / WORKSPACE</div>
       <h1>Creator Management</h1>
-      <div class="subtitle">Manage your registered creators in one place.</div>
+      <div class="subtitle">
+        Manage your registered creators in one place.
+      </div>
     </div>
-    <button class="btn" id="addCreatorBtn">＋ Add Creator</button>
+
+    <button class="btn" id="addCreatorBtn">
+      ＋ Add Creator
+    </button>
+
   </div>
 
+  <!-- STATISTICS -->
+
   <div class="stats">
+
     <div class="stat">
       <div class="stat-label">TOTAL CREATORS</div>
       <div class="stat-value" id="totalCount">—</div>
       <div class="stat-mark">All registered creators</div>
     </div>
+
     <div class="stat">
       <div class="stat-label">ACTIVE CREATORS</div>
       <div class="stat-value" id="activeCount">—</div>
       <div class="stat-mark">Currently active</div>
     </div>
+
     <div class="stat">
       <div class="stat-label">INACTIVE CREATORS</div>
       <div class="stat-value" id="inactiveCount">—</div>
       <div class="stat-mark">Currently inactive</div>
     </div>
+
   </div>
 
+  <!-- ADD / EDIT CREATOR FORM -->
+
   <section class="section hidden" id="creatorFormSection">
+
     <div class="section-head">
       <h2 id="formTitle">Add New Creator</h2>
     </div>
 
     <form id="creatorForm">
+
       <div class="form-grid">
+
         <div class="field">
           <label for="fullName">FULL NAME *</label>
-          <input id="fullName" required maxlength="120" placeholder="Enter creator's full name">
+          <input
+            id="fullName"
+            required
+            maxlength="120"
+            placeholder="Enter creator's full name"
+          >
         </div>
+
         <div class="field">
           <label for="email">EMAIL ADDRESS *</label>
-          <input id="email" type="email" required maxlength="254" placeholder="creator@example.com">
+          <input
+            id="email"
+            type="email"
+            required
+            maxlength="254"
+            placeholder="creator@example.com"
+          >
         </div>
+
         <div class="field">
           <label for="phone">PHONE NUMBER</label>
-          <input id="phone" type="tel" maxlength="30" placeholder="Enter phone number">
+          <input
+            id="phone"
+            type="tel"
+            maxlength="30"
+            placeholder="Enter phone number"
+          >
         </div>
+
         <div class="field">
           <label for="channelUrl">YOUTUBE CHANNEL URL</label>
-          <input id="channelUrl" type="url" maxlength="500" placeholder="https://www.youtube.com/@channel">
+          <input
+            id="channelUrl"
+            type="url"
+            maxlength="500"
+            placeholder="https://www.youtube.com/@channel"
+          >
         </div>
+
       </div>
 
       <div class="form-actions">
-        <button class="btn" type="submit" id="saveBtn">Save Creator</button>
-        <button class="btn secondary" type="button" id="cancelBtn">Cancel</button>
+
+        <button class="btn" type="submit" id="saveBtn">
+          Save Creator
+        </button>
+
+        <button class="btn secondary" type="button" id="cancelBtn">
+          Cancel
+        </button>
+
       </div>
+
       <div class="message" id="formMessage"></div>
+
     </form>
+
   </section>
 
+  <!-- REGISTERED CREATORS -->
+
   <section class="section">
+
     <div class="section-head">
+
       <h2>Registered Creators</h2>
-      <input class="search" id="searchInput" placeholder="Search name or email..." style="max-width:280px">
+
+      <input
+        class="search"
+        id="searchInput"
+        placeholder="Search name or email..."
+        style="max-width:280px"
+      >
+
     </div>
+
     <div class="table-wrap">
+
       <table>
+
         <thead>
           <tr>
             <th>Creator</th>
@@ -236,199 +735,443 @@ td small{color:var(--muted)}
             <th>Actions</th>
           </tr>
         </thead>
+
         <tbody id="creatorRows">
-          <tr><td colspan="5" class="empty">Loading creators...</td></tr>
+          <tr>
+            <td colspan="5" class="empty">
+              Loading creators...
+            </td>
+          </tr>
         </tbody>
+
       </table>
+
     </div>
+
     <div class="message" id="listMessage"></div>
+
   </section>
+
 </main>
 
 <script>
+
+/* SUPABASE CONNECTION */
+
 const SUPABASE_URL = 'https://dhvmpzipfbdjndqxkhji.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 let creators = [];
 let editingId = null;
 
 const $ = id => document.getElementById(id);
 
+
+/* SAFE TEXT DISPLAY */
+
 function safe(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
   })[ch]);
 }
 
+
+/* CHECK ADMIN SESSION */
+
 async function checkSession() {
+
   const {data, error} = await db.auth.getSession();
+
   if (error || !data.session) {
     location.replace('index.html');
     return false;
   }
 
-  const email = data.session.user.email?.toLowerCase();
+  const user = data.session.user;
+  const email = user.email?.toLowerCase() || '';
+
   if (email !== 'sivasanku@tuber.com') {
+
     document.querySelector('.main').innerHTML =
-      '<h1>Access restricted</h1><p class="subtitle">Only the Super Admin can access Creator Management.</p>';
+      '<h1>Access restricted</h1>' +
+      '<p class="subtitle">Only the Super Admin can access Creator Management.</p>';
+
     return false;
   }
+
+  // DISPLAY ADMIN EMAIL IN SIDEBAR
+
+  const displayName =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    email;
+
+  $('sidebarName').textContent = email;
+
+  $('sidebarAvatar').textContent =
+    String(displayName).trim().charAt(0).toUpperCase() || 'U';
+
   return true;
 }
 
+
+/* UPDATE STATISTICS */
+
 function updateStats() {
+
   $('totalCount').textContent = creators.length;
-  $('activeCount').textContent = creators.filter(c => c.status === 'active').length;
-  $('inactiveCount').textContent = creators.filter(c => c.status === 'inactive').length;
+
+  $('activeCount').textContent =
+    creators.filter(c => c.status === 'active').length;
+
+  $('inactiveCount').textContent =
+    creators.filter(c => c.status === 'inactive').length;
+
 }
 
+
+/* DISPLAY CREATORS */
+
 function renderCreators() {
+
   const query = $('searchInput').value.trim().toLowerCase();
+
   const filtered = creators.filter(c =>
-    c.full_name.toLowerCase().includes(query) ||
-    c.email.toLowerCase().includes(query)
+    (c.full_name || '').toLowerCase().includes(query) ||
+    (c.email || '').toLowerCase().includes(query)
   );
 
   if (!filtered.length) {
+
     $('creatorRows').innerHTML =
-      `<tr><td colspan="5" class="empty">${creators.length ? 'No matching creators found.' : 'No creators added yet. Click Add Creator to begin.'}</td></tr>`;
+      `<tr><td colspan="5" class="empty">${
+        creators.length
+          ? 'No matching creators found.'
+          : 'No creators added yet. Click Add Creator to begin.'
+      }</td></tr>`;
+
     return;
   }
 
   $('creatorRows').innerHTML = filtered.map(c => `
+
     <tr>
-      <td><strong>${safe(c.full_name)}</strong><br><small>${safe(c.email)}</small></td>
-      <td>${safe(c.phone || '—')}</td>
-      <td>${c.youtube_channel_url
-        ? `<a href="${safe(c.youtube_channel_url)}" target="_blank" rel="noopener noreferrer" style="color:#ff6872">Open channel ↗</a>`
-        : '<small>Not provided</small>'}</td>
-      <td><span class="status ${c.status}">${safe(c.status.toUpperCase())}</span></td>
+
       <td>
-        <button class="action" data-edit="${safe(c.id)}">Edit</button>
-        <button class="action" data-toggle="${safe(c.id)}">${c.status === 'active' ? 'Deactivate' : 'Activate'}</button>
+        <strong>${safe(c.full_name)}</strong>
+        <br>
+        <small>${safe(c.email)}</small>
       </td>
+
+      <td>
+        ${safe(c.phone || '—')}
+      </td>
+
+      <td>
+        ${
+          c.youtube_channel_url
+            ? `<a href="${safe(c.youtube_channel_url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color:#ff6872">
+                Open channel ↗
+              </a>`
+            : '<small>Not provided</small>'
+        }
+      </td>
+
+      <td>
+        <span class="status ${c.status}">
+          ${safe((c.status || '').toUpperCase())}
+        </span>
+      </td>
+
+      <td>
+
+        <button class="action" data-edit="${safe(c.id)}">
+          Edit
+        </button>
+
+        <button class="action" data-toggle="${safe(c.id)}">
+          ${c.status === 'active' ? 'Deactivate' : 'Activate'}
+        </button>
+
+      </td>
+
     </tr>
+
   `).join('');
+
 }
 
+
+/* LOAD CREATORS FROM SUPABASE */
+
 async function loadCreators() {
+
   $('listMessage').textContent = 'Loading creators...';
-  const {data, error} = await db.from('creators')
-    .select('*').order('created_at', {ascending:false});
+
+  const {data, error} = await db
+    .from('creators')
+    .select('*')
+    .order('created_at', {ascending:false});
 
   if (error) {
-    $('creatorRows').innerHTML = '<tr><td colspan="5" class="empty">Unable to load creators.</td></tr>';
+
+    $('creatorRows').innerHTML =
+      '<tr><td colspan="5" class="empty">Unable to load creators.</td></tr>';
+
     $('listMessage').textContent = error.message;
+
     return;
   }
 
   creators = data || [];
+
   updateStats();
   renderCreators();
+
   $('listMessage').textContent = '';
+
 }
 
+
+/* SHOW CREATOR FORM */
+
 function showForm(creator = null) {
+
   editingId = creator?.id || null;
+
   $('creatorForm').reset();
-  $('formTitle').textContent = editingId ? 'Edit Creator' : 'Add New Creator';
-  $('saveBtn').textContent = editingId ? 'Update Creator' : 'Save Creator';
+
+  $('formTitle').textContent =
+    editingId ? 'Edit Creator' : 'Add New Creator';
+
+  $('saveBtn').textContent =
+    editingId ? 'Update Creator' : 'Save Creator';
+
   $('fullName').value = creator?.full_name || '';
   $('email').value = creator?.email || '';
   $('phone').value = creator?.phone || '';
   $('channelUrl').value = creator?.youtube_channel_url || '';
+
   $('email').disabled = !!editingId;
+
   $('formMessage').textContent = '';
+
   $('creatorFormSection').classList.remove('hidden');
-  $('creatorFormSection').scrollIntoView({behavior:'smooth',block:'start'});
+
+  $('creatorFormSection').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+
 }
+
+
+/* HIDE CREATOR FORM */
 
 function hideForm() {
+
   $('creatorFormSection').classList.add('hidden');
+
   $('creatorForm').reset();
+
   $('email').disabled = false;
+
   editingId = null;
+
 }
 
+
+/* FORM BUTTON EVENTS */
+
 $('addCreatorBtn').addEventListener('click', () => showForm());
+
 $('cancelBtn').addEventListener('click', hideForm);
+
 $('searchInput').addEventListener('input', renderCreators);
 
+
+/* SAVE OR UPDATE CREATOR */
+
 $('creatorForm').addEventListener('submit', async event => {
+
   event.preventDefault();
+
   $('saveBtn').disabled = true;
+
   $('formMessage').textContent = 'Saving...';
 
   const payload = {
+
     full_name: $('fullName').value.trim(),
+
     email: $('email').value.trim().toLowerCase(),
+
     phone: $('phone').value.trim() || null,
+
     youtube_channel_url: $('channelUrl').value.trim() || null
+
   };
 
   let result;
+
   if (editingId) {
-    result = await db.from('creators').update(payload).eq('id', editingId);
+
+    result = await db
+      .from('creators')
+      .update(payload)
+      .eq('id', editingId);
+
   } else {
-    result = await db.from('creators').insert(payload);
+
+    result = await db
+      .from('creators')
+      .insert(payload);
+
   }
 
   $('saveBtn').disabled = false;
 
   if (result.error) {
+
     $('formMessage').textContent = result.error.message;
+
     return;
   }
 
-  $('formMessage').textContent = editingId ? 'Creator updated successfully.' : 'Creator added successfully.';
+  $('formMessage').textContent =
+    editingId
+      ? 'Creator updated successfully.'
+      : 'Creator added successfully.';
+
   hideForm();
+
   await loadCreators();
+
 });
 
+
+/* EDIT / ACTIVATE / DEACTIVATE CREATOR */
+
 $('creatorRows').addEventListener('click', async event => {
+
   const editButton = event.target.closest('[data-edit]');
+
   const toggleButton = event.target.closest('[data-toggle]');
 
   if (editButton) {
-    const creator = creators.find(c => c.id === editButton.dataset.edit);
-    if (creator) showForm(creator);
+
+    const creator = creators.find(
+      c => c.id === editButton.dataset.edit
+    );
+
+    if (creator) {
+      showForm(creator);
+    }
+
   }
 
   if (toggleButton) {
-    const creator = creators.find(c => c.id === toggleButton.dataset.toggle);
+
+    const creator = creators.find(
+      c => c.id === toggleButton.dataset.toggle
+    );
+
     if (!creator) return;
 
-    const nextStatus = creator.status === 'active' ? 'inactive' : 'active';
-    if (!confirm(`Change ${creator.full_name}'s status to ${nextStatus}?`)) return;
+    const nextStatus =
+      creator.status === 'active' ? 'inactive' : 'active';
+
+    if (!confirm(
+      `Change ${creator.full_name}'s status to ${nextStatus}?`
+    )) return;
 
     toggleButton.disabled = true;
-    const {error} = await db.from('creators')
-      .update({status:nextStatus}).eq('id',creator.id);
+
+    const {error} = await db
+      .from('creators')
+      .update({status:nextStatus})
+      .eq('id',creator.id);
 
     if (error) {
+
       alert(error.message);
+
       toggleButton.disabled = false;
+
       return;
     }
+
     await loadCreators();
+
   }
+
 });
 
-$('logoutLink').addEventListener('click', async event => {
-  event.preventDefault();
-  await db.auth.signOut();
-  location.replace('index.html');
-});
+
+/* MOBILE SIDEBAR */
+
+function closeSidebar() {
+
+  $('sidebar').classList.remove('open');
+
+  $('overlay').classList.remove('show');
+
+}
 
 $('menuBtn').addEventListener('click', () => {
+
   $('sidebar').classList.toggle('open');
+
+  $('overlay').classList.toggle('show');
+
 });
 
+$('overlay').addEventListener('click', closeSidebar);
+
+document.querySelectorAll('.nav-link').forEach(link => {
+
+  link.addEventListener('click', closeSidebar);
+
+});
+
+
+/* LOGOUT */
+
+$('logoutLink').addEventListener('click', async event => {
+
+  event.preventDefault();
+
+  await db.auth.signOut();
+
+  location.replace('index.html');
+
+});
+
+
+/* INITIALIZE PAGE */
+
 (async function init() {
+
   const allowed = await checkSession();
-  if (allowed) await loadCreators();
+
+  if (allowed) {
+    await loadCreators();
+  }
+
 })();
+
 </script>
 
 </body>
