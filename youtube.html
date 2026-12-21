@@ -1,1 +1,1716 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Workspace | TUBER GUIDE</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#07101f;
+  --sidebar:#0a1729;
+  --panel:#101e32;
+  --panel2:#14243a;
+  --red:#ed2634;
+  --red-light:#ff4854;
+  --text:#f7f9fc;
+  --muted:#8997aa;
+  --line:rgba(255,255,255,.09);
+  --green:#65d6a3;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button,input,a {
+  font:inherit;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.app {
+  min-height:100vh;
+  display:flex;
+}
+
+/* SIDEBAR - PRESERVED FROM DASHBOARD */
+
+.sidebar {
+  width:258px;
+  min-width:258px;
+  height:100vh;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:100;
+  background:linear-gradient(180deg,#0b192d,#071322);
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  transition:transform .3s ease;
+}
+
+.brand {
+  height:85px;
+  padding:0 25px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.brand-icon {
+  width:39px;
+  height:39px;
+  border-radius:11px;
+  background:linear-gradient(145deg,#ff4550,#d91626);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 20px rgba(237,38,52,.22);
+}
+
+.brand-icon svg {
+  width:18px;
+  fill:white;
+}
+
+.brand-name {
+  font-family:'Outfit',sans-serif;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.brand-name span {
+  color:var(--red-light);
+}
+
+.sidebar-label {
+  padding:30px 25px 13px;
+  font-size:10px;
+  color:#64758c;
+  font-weight:700;
+  letter-spacing:1.7px;
+}
+
+.nav {
+  padding:0 13px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.nav-link {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 14px;
+  border-radius:9px;
+  color:#9aa8ba;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.nav-link:hover {
+  background:rgba(255,255,255,.055);
+  color:white;
+}
+
+.nav-link.active {
+  background:linear-gradient(100deg,rgba(237,38,52,.22),rgba(237,38,52,.07));
+  color:#ff7a83;
+  border:1px solid rgba(237,38,52,.15);
+}
+
+.nav-icon {
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding:17px 13px 22px;
+  border-top:1px solid var(--line);
+}
+
+.user-mini {
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:9px;
+}
+
+.avatar {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ed2634,#8f1826);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:13px;
+  flex-shrink:0;
+}
+
+.user-info {
+  min-width:0;
+}
+
+.user-info strong {
+  display:block;
+  font-size:12px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.user-info span {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.logout {
+  width:100%;
+  padding:12px 14px;
+  border:1px solid rgba(237,38,52,.18);
+  border-radius:9px;
+  background:rgba(237,38,52,.07);
+  color:#ff7780;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  text-align:left;
+}
+
+.logout:hover {
+  background:rgba(237,38,52,.15);
+}
+
+/* MAIN */
+
+.main {
+  margin-left:258px;
+  width:calc(100% - 258px);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 80% 0%,rgba(25,74,115,.13),transparent 35%),
+    var(--bg);
+}
+
+.topbar {
+  height:85px;
+  padding:0 38px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:rgba(7,16,31,.82);
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter:blur(18px);
+}
+
+.topbar-left {
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.menu-button {
+  display:none;
+  width:39px;
+  height:39px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:white;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:19px;
+}
+
+.page-heading h1 {
+  font-family:'Outfit',sans-serif;
+  font-size:21px;
+  font-weight:700;
+}
+
+.page-heading p {
+  margin-top:4px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.topbar-right {
+  display:flex;
+  align-items:center;
+  gap:17px;
+}
+
+.secure-label {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  color:#8c9db1;
+}
+
+.secure-dot {
+  width:7px;
+  height:7px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 10px rgba(101,214,163,.6);
+}
+
+.top-avatar {
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ed2634,#941b2a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:800;
+}
+
+/* YOUTUBE CONTENT */
+
+.content {
+  max-width:1550px;
+  margin:auto;
+  padding:34px 38px 55px;
+}
+
+.intro {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:27px;
+}
+
+.intro h2 {
+  font-family:'Outfit',sans-serif;
+  font-size:27px;
+}
+
+.intro h2 span {
+  color:var(--red-light);
+}
+
+.intro p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+  line-height:1.7;
+}
+
+.workspace-status {
+  padding:9px 13px;
+  border:1px solid rgba(101,214,163,.16);
+  background:rgba(101,214,163,.06);
+  border-radius:8px;
+  color:#83ddb3;
+  font-size:10px;
+  white-space:nowrap;
+}
+
+/* SEARCH */
+
+.search-panel {
+  position:relative;
+  overflow:hidden;
+  padding:26px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(120deg,#172a43,#101e32 75%);
+  margin-bottom:25px;
+}
+
+.search-panel::after {
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  background:rgba(237,38,52,.11);
+  filter:blur(75px);
+  right:5%;
+  top:-150px;
+  pointer-events:none;
+}
+
+.search-title {
+  position:relative;
+  z-index:1;
+}
+
+.search-title h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:19px;
+}
+
+.search-title p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:6px;
+}
+
+.search-form {
+  display:flex;
+  gap:11px;
+  margin-top:20px;
+  position:relative;
+  z-index:1;
+}
+
+.search-input-wrap {
+  flex:1;
+  min-width:0;
+  position:relative;
+}
+
+.search-input {
+  width:100%;
+  height:49px;
+  border-radius:9px;
+  padding:0 16px 0 43px;
+  border:1px solid rgba(255,255,255,.12);
+  background:#091629;
+  color:white;
+  outline:none;
+  font-size:12px;
+  transition:.2s;
+}
+
+.search-input:focus {
+  border-color:rgba(255,72,84,.65);
+  box-shadow:0 0 0 3px rgba(237,38,52,.09);
+}
+
+.search-input::placeholder {
+  color:#687a91;
+}
+
+.search-symbol {
+  position:absolute;
+  left:15px;
+  top:15px;
+  color:#8292a7;
+  font-size:17px;
+}
+
+.search-button {
+  min-width:125px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(100deg,#e91e31,#ff4653);
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  box-shadow:0 7px 20px rgba(237,38,52,.2);
+  transition:.2s;
+}
+
+.search-button:hover {
+  transform:translateY(-2px);
+}
+
+.search-button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.search-hint {
+  position:relative;
+  z-index:1;
+  color:#8292a7;
+  font-size:10px;
+  margin-top:12px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:30px 0 16px;
+}
+
+.section-heading h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:17px;
+}
+
+.section-heading span {
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* PLAYER */
+
+.player-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(260px,.65fr);
+  gap:17px;
+  align-items:stretch;
+}
+
+.player-card,
+.details-card {
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(145deg,#13243a,#0e1b2d);
+  overflow:hidden;
+  min-width:0;
+}
+
+.player-screen {
+  aspect-ratio:16/9;
+  background:#050b14;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.player-screen iframe {
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.player-placeholder {
+  text-align:center;
+  padding:20px;
+}
+
+.player-placeholder .play-icon {
+  width:61px;
+  height:61px;
+  border-radius:18px;
+  background:rgba(237,38,52,.14);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#ff5965;
+  font-size:26px;
+  margin:0 auto 15px;
+}
+
+.player-placeholder strong {
+  font-family:'Outfit',sans-serif;
+  font-size:15px;
+}
+
+.player-placeholder p {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.player-caption {
+  padding:17px 19px;
+}
+
+.player-caption h4 {
+  font-family:'Outfit',sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.player-caption p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:6px;
+}
+
+.player-actions {
+  display:flex;
+  gap:9px;
+  margin-top:15px;
+  flex-wrap:wrap;
+}
+
+.action-button {
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.045);
+  color:#dce4ee;
+  border-radius:7px;
+  padding:9px 12px;
+  font-size:10px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.action-button:hover {
+  background:rgba(255,255,255,.1);
+}
+
+.action-button.primary {
+  background:rgba(237,38,52,.12);
+  border-color:rgba(237,38,52,.22);
+  color:#ff7a83;
+}
+
+/* DETAILS CARD */
+
+.details-card {
+  padding:21px;
+}
+
+.details-card h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:15px;
+  margin-bottom:19px;
+}
+
+.detail-row {
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.detail-row:last-child {
+  border-bottom:0;
+}
+
+.detail-row span {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:6px;
+}
+
+.detail-row strong {
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+/* RESULTS */
+
+.results-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.video-card {
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#13243a,#0e1b2d);
+  transition:.22s;
+}
+
+.video-card:hover {
+  transform:translateY(-3px);
+  border-color:rgba(255,255,255,.2);
+}
+
+.video-thumb {
+  width:100%;
+  aspect-ratio:16/9;
+  display:block;
+  object-fit:cover;
+  background:#081322;
+  cursor:pointer;
+}
+
+.video-info {
+  padding:14px;
+}
+
+.video-info h4 {
+  font-size:12px;
+  line-height:1.6;
+  height:39px;
+  overflow:hidden;
+}
+
+.video-channel {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:7px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.video-actions {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:13px;
+}
+
+.video-play,
+.video-save {
+  border-radius:6px;
+  padding:8px 10px;
+  font-size:10px;
+  font-weight:700;
+}
+
+.video-play {
+  background:rgba(237,38,52,.12);
+  border:1px solid rgba(237,38,52,.2);
+  color:#ff7a83;
+}
+
+.video-save {
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+  color:#c3cfdd;
+}
+
+.video-play:hover,
+.video-save:hover {
+  background:rgba(255,255,255,.12);
+}
+
+/* EMPTY / LOADING */
+
+.message-box {
+  padding:35px 20px;
+  border:1px dashed rgba(255,255,255,.13);
+  border-radius:12px;
+  text-align:center;
+  background:rgba(255,255,255,.018);
+}
+
+.message-icon {
+  font-size:27px;
+  color:#ff6c76;
+  margin-bottom:12px;
+}
+
+.message-box strong {
+  font-family:'Outfit',sans-serif;
+  font-size:14px;
+}
+
+.message-box p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  max-width:420px;
+  margin:8px auto 0;
+}
+
+.message-box.error strong {
+  color:#ff8189;
+}
+
+.library-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+
+.library-card {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  min-width:0;
+  padding:12px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+
+.library-card img {
+  width:90px;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:6px;
+  background:#07101f;
+  cursor:pointer;
+}
+
+.library-info {
+  flex:1;
+  min-width:0;
+}
+
+.library-info strong {
+  display:block;
+  font-size:11px;
+  line-height:1.5;
+  max-height:34px;
+  overflow:hidden;
+}
+
+.library-info span {
+  display:block;
+  font-size:9px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.remove-button {
+  border:0;
+  background:transparent;
+  color:#ff737d;
+  font-size:17px;
+  padding:5px;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top:38px;
+  padding-top:19px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#64758b;
+  font-size:10px;
+}
+
+/* MOBILE */
+
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:90;
+  backdrop-filter:blur(3px);
+}
+
+@media(max-width:1150px) {
+  .content {
+    padding:30px 27px 45px;
+  }
+
+  .topbar {
+    padding:0 27px;
+  }
+
+  .results-grid,
+  .library-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:1000px) {
+  .player-layout {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:850px) {
+  .sidebar {
+    transform:translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform:translateX(0);
+  }
+
+  .overlay.show {
+    display:block;
+  }
+
+  .main {
+    margin-left:0;
+    width:100%;
+  }
+
+  .menu-button {
+    display:block;
+  }
+}
+
+@media(max-width:600px) {
+  .topbar {
+    height:72px;
+    padding:0 17px;
+  }
+
+  .page-heading h1 {
+    font-size:18px;
+  }
+
+  .page-heading p {
+    font-size:10px;
+  }
+
+  .secure-label {
+    display:none;
+  }
+
+  .content {
+    padding:25px 17px 40px;
+  }
+
+  .intro {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .intro h2 {
+    font-size:23px;
+  }
+
+  .search-panel {
+    padding:19px;
+  }
+
+  .search-form {
+    flex-direction:column;
+  }
+
+  .search-button {
+    height:45px;
+  }
+
+  .results-grid,
+  .library-grid {
+    grid-template-columns:1fr;
+  }
+
+  .section-heading h3 {
+    font-size:15px;
+  }
+
+  .footer {
+    flex-direction:column;
+    line-height:1.6;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </div>
+
+    <div class="brand-name">
+      TUBER <span>GUIDE</span>
+    </div>
+  </div>
+
+  <div class="sidebar-label">WORKSPACE</div>
+
+  <nav class="nav">
+
+    <a class="nav-link" href="dashboard.html">
+      <span class="nav-icon">▦</span>
+      Dashboard
+    </a>
+
+    <a class="nav-link active" href="youtube.html">
+      <span class="nav-icon">▶</span>
+      YouTube
+    </a>
+
+    <a class="nav-link" href="analytics.html">
+      <span class="nav-icon">▥</span>
+      Analytics
+    </a>
+
+    <a class="nav-link" href="campaigns.html">
+      <span class="nav-icon">♧</span>
+      Campaigns
+    </a>
+
+    <a class="nav-link" href="creators.html">
+      <span class="nav-icon">♙</span>
+      Creator Management
+    </a>
+
+  </nav>
+
+  <div class="sidebar-label">PREFERENCES</div>
+
+  <nav class="nav">
+    <a class="nav-link" href="dashboard.html#settings">
+      <span class="nav-icon">⚙</span>
+      Settings
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+
+    <div class="user-mini">
+      <div class="avatar" id="sidebarAvatar">U</div>
+
+      <div class="user-info">
+        <strong id="sidebarName">Loading...</strong>
+        <span>Account</span>
+      </div>
+    </div>
+
+    <button class="logout" id="logoutButton">
+      ↪ &nbsp; Logout
+    </button>
+
+  </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+
+      <div class="page-heading">
+        <h1>YouTube Workspace</h1>
+        <p>Discover, explore and organise YouTube videos</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="secure-label">
+        <span class="secure-dot"></span>
+        Secure Session
+      </div>
+      <div class="top-avatar" id="topAvatar">U</div>
+    </div>
+
+  </header>
+
+  <div class="content">
+
+    <!-- INTRO -->
+
+    <section class="intro">
+      <div>
+        <h2>Your YouTube <span>Studio</span></h2>
+        <p>Find videos, explore content and build your future campaign library.</p>
+      </div>
+
+      <div class="workspace-status">
+        ● Workspace ready
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="search-panel">
+
+      <div class="search-title">
+        <h3>Discover YouTube Videos</h3>
+        <p>Search using a video title, topic, keyword or channel-related phrase.</p>
+      </div>
+
+      <form class="search-form" id="searchForm">
+
+        <div class="search-input-wrap">
+          <span class="search-symbol">⌕</span>
+
+          <input
+            class="search-input"
+            id="searchInput"
+            type="search"
+            placeholder="Example: filmmaking tutorials, music videos..."
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <button class="search-button" id="searchButton" type="submit">
+          Search Videos →
+        </button>
+
+      </form>
+
+      <p class="search-hint">
+        Search results will be retrieved using the official YouTube Data API.
+      </p>
+
+    </section>
+
+    <!-- VIDEO PLAYER -->
+
+    <div class="section-heading">
+      <h3>Video Player</h3>
+      <span>Embedded YouTube playback</span>
+    </div>
+
+    <section class="player-layout">
+
+      <div class="player-card">
+
+        <div class="player-screen" id="playerScreen">
+
+          <div class="player-placeholder">
+            <div class="play-icon">▶</div>
+            <strong>Your video will appear here</strong>
+            <p>Search for a video and select a result to begin playback.</p>
+          </div>
+
+        </div>
+
+        <div class="player-caption">
+
+          <h4 id="playerTitle">No video selected</h4>
+
+          <p id="playerChannel">
+            Select a YouTube search result.
+          </p>
+
+          <div class="player-actions">
+
+            <button class="action-button primary" id="saveCurrentButton" disabled>
+              ♡ Save to Library
+            </button>
+
+            <a
+              class="action-button"
+              id="openYoutubeButton"
+              href="https://www.youtube.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open on YouTube ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <aside class="details-card">
+
+        <h3>Video Information</h3>
+
+        <div class="detail-row">
+          <span>Selected Video</span>
+          <strong id="detailTitle">Not selected</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Channel</span>
+          <strong id="detailChannel">—</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Video ID</span>
+          <strong id="detailId">—</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Playback</span>
+          <strong>Embedded YouTube Player</strong>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <!-- SEARCH RESULTS -->
+
+    <div class="section-heading">
+      <h3>Search Results</h3>
+      <span id="resultCount">No results yet</span>
+    </div>
+
+    <section id="resultsContainer">
+
+      <div class="message-box">
+        <div class="message-icon">⌕</div>
+        <strong>Ready to discover videos?</strong>
+        <p>Enter a keyword above and click Search Videos. Your results will appear here.</p>
+      </div>
+
+    </section>
+
+    <!-- VIDEO LIBRARY -->
+
+    <div class="section-heading">
+      <h3>My Video Library</h3>
+      <span id="libraryCount">0 saved videos</span>
+    </div>
+
+    <section id="libraryContainer">
+
+      <div class="message-box">
+        <div class="message-icon">▤</div>
+        <strong>Your video collection starts here</strong>
+        <p>Save videos from your search results to keep them accessible in this browser.</p>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 TUBER GUIDE. All rights reserved.</span>
+      <span>Explore. Learn. Grow.</span>
+    </footer>
+
+  </div>
+
+</main>
+
+</div>
+
+<script>
+/* SUPABASE CONFIGURATION */
+
+const SUPABASE_URL =
+  "https://dhvmpzipfbdjndqxkhji.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* SESSION VERIFICATION */
+
+async function initializeYoutubePage() {
+
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace("index.html");
+    return;
+  }
+
+  const user = data.session.user;
+  const email = user.email || "Creator";
+
+  const name =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    email.split("@")[0];
+
+  const initial = name.charAt(0).toUpperCase();
+
+  document.getElementById("sidebarName").textContent = email;
+  document.getElementById("sidebarAvatar").textContent = initial;
+  document.getElementById("topAvatar").textContent = initial;
+}
+
+/* MOBILE SIDEBAR */
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+}
+
+document.getElementById("menuButton").addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+  overlay.classList.toggle("show");
+});
+
+overlay.addEventListener("click", closeSidebar);
+
+document.querySelectorAll(".nav-link").forEach(link => {
+  link.addEventListener("click", closeSidebar);
+});
+
+/* LOGOUT */
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+
+  const button = document.getElementById("logoutButton");
+
+  button.disabled = true;
+  button.textContent = "Signing out...";
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    button.disabled = false;
+    button.textContent = "↪ Logout";
+    alert("Logout failed: " + error.message);
+    return;
+  }
+
+  window.location.replace("index.html");
+});
+
+/* YOUTUBE SEARCH */
+
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
+const resultsContainer = document.getElementById("resultsContainer");
+
+let selectedVideo = null;
+let searchResults = [];
+
+/*
+  This endpoint will be created in the next setup step.
+  Your Google API key will be stored in Cloudflare,
+  not inside this HTML file.
+*/
+
+const YOUTUBE_SEARCH_ENDPOINT = "/api/youtube-search";
+
+searchForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  const query = searchInput.value.trim();
+
+  if (!query) {
+    return;
+  }
+
+  searchButton.disabled = true;
+  searchButton.textContent = "Searching...";
+
+  resultsContainer.innerHTML = `
+    <div class="message-box">
+      <div class="message-icon">◌</div>
+      <strong>Searching YouTube...</strong>
+      <p>Please wait while we retrieve your video results.</p>
+    </div>
+  `;
+
+  document.getElementById("resultCount").textContent = "Searching...";
+
+  try {
+
+    const response = await fetch(
+      YOUTUBE_SEARCH_ENDPOINT + "?q=" + encodeURIComponent(query)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "YouTube search could not be completed.");
+    }
+
+    if (!data.items || data.items.length === 0) {
+      searchResults = [];
+      renderSearchResults();
+
+      resultsContainer.innerHTML = `
+        <div class="message-box">
+          <div class="message-icon">⌕</div>
+          <strong>No videos found</strong>
+          <p>Try another keyword or a different search phrase.</p>
+        </div>
+      `;
+
+      return;
+    }
+
+    searchResults = data.items;
+    renderSearchResults();
+
+  } catch (error) {
+
+    resultsContainer.innerHTML = `
+      <div class="message-box error">
+        <div class="message-icon">!</div>
+        <strong>Search is not connected yet</strong>
+        <p>${escapeHTML(error.message)}</p>
+      </div>
+    `;
+
+    document.getElementById("resultCount").textContent = "Search unavailable";
+
+  } finally {
+
+    searchButton.disabled = false;
+    searchButton.textContent = "Search Videos →";
+
+  }
+
+});
+
+/* DISPLAY SEARCH RESULTS */
+
+function renderSearchResults() {
+
+  document.getElementById("resultCount").textContent =
+    searchResults.length + " videos found";
+
+  if (!searchResults.length) return;
+
+  resultsContainer.innerHTML = `
+    <div class="results-grid">
+      ${searchResults.map((item, index) => {
+
+        const videoId = item.id?.videoId;
+        const snippet = item.snippet || {};
+
+        if (!videoId) return "";
+
+        const thumbnail =
+          snippet.thumbnails?.medium?.url ||
+          snippet.thumbnails?.default?.url ||
+          "";
+
+        return `
+          <article class="video-card">
+
+            <img
+              class="video-thumb"
+              src="${escapeHTML(thumbnail)}"
+              alt="Video thumbnail"
+              loading="lazy"
+              data-video-index="${index}"
+            >
+
+            <div class="video-info">
+
+              <h4>${escapeHTML(snippet.title || "Untitled video")}</h4>
+
+              <div class="video-channel">
+                ${escapeHTML(snippet.channelTitle || "Unknown channel")}
+              </div>
+
+              <div class="video-actions">
+
+                <button
+                  class="video-play"
+                  data-play-index="${index}"
+                >
+                  ▶ Play
+                </button>
+
+                <button
+                  class="video-save"
+                  data-save-index="${index}"
+                >
+                  ♡ Save
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+        `;
+
+      }).join("")}
+    </div>
+  `;
+
+}
+
+/* PLAY VIDEO */
+
+function playVideo(item) {
+
+  const videoId = item.id?.videoId;
+
+  if (!videoId) return;
+
+  const snippet = item.snippet || {};
+
+  selectedVideo = {
+    id: videoId,
+    title: snippet.title || "YouTube Video",
+    channel: snippet.channelTitle || "Unknown Channel",
+    thumbnail:
+      snippet.thumbnails?.medium?.url ||
+      snippet.thumbnails?.default?.url ||
+      ""
+  };
+
+  document.getElementById("playerScreen").innerHTML = `
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}"
+      title="YouTube video player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  `;
+
+  document.getElementById("playerTitle").textContent =
+    selectedVideo.title;
+
+  document.getElementById("playerChannel").textContent =
+    selectedVideo.channel;
+
+  document.getElementById("detailTitle").textContent =
+    selectedVideo.title;
+
+  document.getElementById("detailChannel").textContent =
+    selectedVideo.channel;
+
+  document.getElementById("detailId").textContent =
+    selectedVideo.id;
+
+  document.getElementById("openYoutubeButton").href =
+    "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
+
+  document.getElementById("saveCurrentButton").disabled = false;
+
+  document.getElementById("playerScreen").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+
+}
+
+/* RESULT BUTTON EVENTS */
+
+resultsContainer.addEventListener("click", (event) => {
+
+  const playButton = event.target.closest("[data-play-index]");
+  const thumbnail = event.target.closest("[data-video-index]");
+  const saveButton = event.target.closest("[data-save-index]");
+
+  if (playButton) {
+    const item = searchResults[Number(playButton.dataset.playIndex)];
+    if (item) playVideo(item);
+  }
+
+  if (thumbnail) {
+    const item = searchResults[Number(thumbnail.dataset.videoIndex)];
+    if (item) playVideo(item);
+  }
+
+  if (saveButton) {
+    const item = searchResults[Number(saveButton.dataset.saveIndex)];
+    if (item) saveVideo(item);
+  }
+
+});
+
+/* VIDEO LIBRARY */
+
+const LIBRARY_KEY = "tuberGuideVideoLibrary";
+
+function getLibrary() {
+
+  try {
+    return JSON.parse(localStorage.getItem(LIBRARY_KEY)) || [];
+  } catch {
+    return [];
+  }
+
+}
+
+function saveVideo(item) {
+
+  const videoId = item.id?.videoId;
+
+  if (!videoId) return;
+
+  const snippet = item.snippet || {};
+  const library = getLibrary();
+
+  if (library.some(video => video.id === videoId)) {
+    alert("This video is already in your library.");
+    return;
+  }
+
+  library.unshift({
+    id:videoId,
+    title:snippet.title || "YouTube Video",
+    channel:snippet.channelTitle || "Unknown Channel",
+    thumbnail:
+      snippet.thumbnails?.medium?.url ||
+      snippet.thumbnails?.default?.url ||
+      ""
+  });
+
+  localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
+
+  renderLibrary();
+  alert("Video saved to your library.");
+
+}
+
+document.getElementById("saveCurrentButton").addEventListener("click", () => {
+
+  if (!selectedVideo) return;
+
+  const library = getLibrary();
+
+  if (library.some(video => video.id === selectedVideo.id)) {
+    alert("This video is already in your library.");
+    return;
+  }
+
+  library.unshift(selectedVideo);
+
+  localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
+
+  renderLibrary();
+  alert("Video saved to your library.");
+
+});
+
+/* RENDER LIBRARY */
+
+function renderLibrary() {
+
+  const library = getLibrary();
+  const container = document.getElementById("libraryContainer");
+
+  document.getElementById("libraryCount").textContent =
+    library.length + (library.length === 1 ? " saved video" : " saved videos");
+
+  if (!library.length) {
+
+    container.innerHTML = `
+      <div class="message-box">
+        <div class="message-icon">▤</div>
+        <strong>Your video collection starts here</strong>
+        <p>Save videos from your search results to keep them accessible in this browser.</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="library-grid">
+
+      ${library.map((video, index) => `
+
+        <div class="library-card">
+
+          <img
+            src="${escapeHTML(video.thumbnail || "")}"
+            alt="Video thumbnail"
+            data-library-play="${index}"
+          >
+
+          <div class="library-info">
+            <strong>${escapeHTML(video.title)}</strong>
+            <span>${escapeHTML(video.channel)}</span>
+          </div>
+
+          <button
+            class="remove-button"
+            data-remove-index="${index}"
+            title="Remove video"
+          >×</button>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+  `;
+
+}
+
+document.getElementById("libraryContainer").addEventListener("click", (event) => {
+
+  const play = event.target.closest("[data-library-play]");
+  const remove = event.target.closest("[data-remove-index]");
+
+  if (play) {
+
+    const video = getLibrary()[Number(play.dataset.libraryPlay)];
+
+    if (video) {
+
+      playVideo({
+        id:{videoId:video.id},
+        snippet:{
+          title:video.title,
+          channelTitle:video.channel,
+          thumbnails:{
+            medium:{url:video.thumbnail}
+          }
+        }
+      });
+
+    }
+
+  }
+
+  if (remove) {
+
+    const index = Number(remove.dataset.removeIndex);
+    const library = getLibrary();
+
+    library.splice(index, 1);
+
+    localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
+
+    renderLibrary();
+
+  }
+
+});
+
+/* SAFE TEXT DISPLAY */
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[character]);
+
+}
+
+/* INITIALIZE */
+
+initializeYoutubePage();
+renderLibrary();
+
+</script>
+
+</body>
+</html>
+
