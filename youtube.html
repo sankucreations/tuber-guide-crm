@@ -721,6 +721,55 @@ button {
   background:rgba(255,255,255,.12);
 }
 
+/* YOUTUBE SEARCH PAGINATION */
+
+.pagination {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:25px;
+}
+
+.page-button {
+  min-width:38px;
+  height:38px;
+  padding:0 12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel);
+  color:#c3cfdd;
+  font-size:11px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.page-button:hover:not(:disabled) {
+  background:rgba(237,38,52,.14);
+  border-color:rgba(237,38,52,.4);
+  color:white;
+}
+
+.page-button.active {
+  background:linear-gradient(100deg,#e91e31,#ff4653);
+  border-color:#ed2634;
+  color:white;
+}
+
+.page-button:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+.pagination-info {
+  width:100%;
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
 /* EMPTY / LOADING */
 
 .message-box {
@@ -1368,8 +1417,20 @@ const searchInput = document.getElementById("searchInput");
 const searchButton = document.getElementById("searchButton");
 const resultsContainer = document.getElementById("resultsContainer");
 
+
 let selectedVideo = null;
 let searchResults = [];
+
+// YOUTUBE PAGINATION STATE
+let currentSearchQuery = "";
+let currentPage = 1;
+let pageTokenHistory = {
+  1: null
+};
+let nextPageToken = null;
+let previousPageToken = null;
+let totalSearchResults = 0;
+let isLoadingPage = false;
 
 const YOUTUBE_SEARCH_ENDPOINT = "/api/youtube-search";
 
@@ -1386,89 +1447,146 @@ let playlistMode = false;
 let playlistIndex = -1;
 let playlistCompleted = false;
 
+
 /* YOUTUBE SEARCH FORM */
 
 searchForm.addEventListener("submit", async (event) => {
-
   event.preventDefault();
 
   const query = searchInput.value.trim();
-
   if (!query) return;
 
+  currentSearchQuery = query;
+  currentPage = 1;
+  pageTokenHistory = { 1: null };
+  nextPageToken = null;
+  previousPageToken = null;
+  totalSearchResults = 0;
+
+  await loadSearchPage(1);
+});
+
+/* LOAD A YOUTUBE SEARCH PAGE */
+
+async function loadSearchPage(pageNumber) {
+  if (isLoadingPage || !currentSearchQuery) return;
+
+  const pageToken = pageTokenHistory[pageNumber];
+
+  if (pageNumber > 1 && !pageToken) return;
+
+  isLoadingPage = true;
+  currentPage = pageNumber;
+
   searchButton.disabled = true;
-  searchButton.textContent = "Searching...";
+  searchButton.textContent = "Loading...";
 
   resultsContainer.innerHTML = `
     <div class="message-box">
       <div class="message-icon">◌</div>
-      <strong>Searching YouTube...</strong>
-      <p>Please wait while we retrieve your video results.</p>
+      <strong>Loading page ${pageNumber}...</strong>
+      <p>Please wait while YouTube retrieves the videos.</p>
     </div>
   `;
 
-  document.getElementById("resultCount").textContent = "Searching...";
+  document.getElementById("resultCount").textContent =
+    "Loading page " + pageNumber + "...";
 
   try {
+    const params = new URLSearchParams({
+      q: currentSearchQuery
+    });
+
+    if (pageToken) {
+      params.set("pageToken", pageToken);
+    }
 
     const response = await fetch(
-      YOUTUBE_SEARCH_ENDPOINT + "?q=" + encodeURIComponent(query)
+      YOUTUBE_SEARCH_ENDPOINT + "?" + params.toString()
     );
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "YouTube search could not be completed.");
+      throw new Error(data.error || "YouTube search failed.");
     }
 
-    if (!data.items || data.items.length === 0) {
+    searchResults = data.items || [];
 
-      searchResults = [];
-      renderSearchResults();
+    nextPageToken = data.nextPageToken || null;
+    previousPageToken = data.prevPageToken || null;
 
-      resultsContainer.innerHTML = `
-        <div class="message-box">
-          <div class="message-icon">⌕</div>
-          <strong>No videos found</strong>
-          <p>Try another keyword or a different search phrase.</p>
-        </div>
-      `;
+    totalSearchResults = data.pageInfo?.totalResults || 0;
 
-      return;
+    if (nextPageToken) {
+      pageTokenHistory[pageNumber + 1] = nextPageToken;
     }
 
-    searchResults = data.items;
+    if (previousPageToken && pageNumber > 1) {
+      pageTokenHistory[pageNumber - 1] = previousPageToken;
+    }
+
     renderSearchResults();
 
   } catch (error) {
-
     resultsContainer.innerHTML = `
       <div class="message-box error">
         <div class="message-icon">!</div>
-        <strong>Search is not connected yet</strong>
+        <strong>Unable to load videos</strong>
         <p>${escapeHTML(error.message)}</p>
       </div>
     `;
 
-    document.getElementById("resultCount").textContent = "Search unavailable";
+    document.getElementById("resultCount").textContent =
+      "Search unavailable";
 
   } finally {
-
+    isLoadingPage = false;
     searchButton.disabled = false;
     searchButton.textContent = "Search Videos →";
-
   }
+}
 
-});
+/* NAVIGATE TO ANOTHER PAGE */
+
+function goToSearchPage(pageNumber) {
+  if (pageNumber < 1 || isLoadingPage) return;
+
+  if (pageNumber === currentPage + 1 && !nextPageToken) return;
+  if (pageNumber === currentPage - 1 && !previousPageToken) return;
+
+  loadSearchPage(pageNumber);
+}
+
 
 /* DISPLAY SEARCH RESULTS */
 
 function renderSearchResults() {
 
   document.getElementById("resultCount").textContent =
-    searchResults.length + " videos found";
+    searchResults.length +
+    " videos found · Page " + currentPage;
 
-  if (!searchResults.length) return;
+  if (!searchResults.length) {
+    resultsContainer.innerHTML = `
+      <div class="message-box">
+        <div class="message-icon">⌕</div>
+        <strong>No videos found</strong>
+        <p>Try another keyword or a different search phrase.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const pageNumbers = [];
+
+  for (let page = 1; page <= currentPage; page++) {
+    pageNumbers.push(page);
+  }
+
+  if (nextPageToken) {
+    pageNumbers.push(currentPage + 1);
+  }
 
   resultsContainer.innerHTML = `
     <div class="results-grid">
@@ -1530,8 +1648,41 @@ function renderSearchResults() {
       }).join("")}
 
     </div>
-  `;
 
+    <div class="pagination">
+
+      <button
+        class="page-button"
+        data-page="${currentPage - 1}"
+        ${!previousPageToken || currentPage === 1 ? "disabled" : ""}
+      >
+        ← Previous
+      </button>
+
+      ${pageNumbers.map(page => `
+        <button
+          class="page-button ${page === currentPage ? "active" : ""}"
+          data-page="${page}"
+          ${page > currentPage && !nextPageToken ? "disabled" : ""}
+        >
+          ${page}
+        </button>
+      `).join("")}
+
+      <button
+        class="page-button"
+        data-page="${currentPage + 1}"
+        ${!nextPageToken ? "disabled" : ""}
+      >
+        Next →
+      </button>
+
+      <div class="pagination-info">
+        Showing ${searchResults.length} videos · Page ${currentPage}
+      </div>
+
+    </div>
+  `;
 }
 
 /* YOUTUBE IFRAME API READY */
@@ -1814,7 +1965,17 @@ function updatePlaylistStatus(message) {
 /* SEARCH RESULT BUTTON EVENTS */
 
 resultsContainer.addEventListener("click", (event) => {
+  const pageButton = event.target.closest("[data-page]");
 
+  if (pageButton) {
+    const page = Number(pageButton.dataset.page);
+
+    if (page >= 1 && !pageButton.disabled) {
+      goToSearchPage(page);
+    }
+
+    return;
+  }
   const playButton = event.target.closest("[data-play-index]");
   const thumbnail = event.target.closest("[data-video-index]");
   const saveButton = event.target.closest("[data-save-index]");
