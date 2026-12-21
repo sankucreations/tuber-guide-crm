@@ -952,229 +952,197 @@ a {
 
 <main class="main" id="dashboard">
 
+  <!-- TOP BAR -->
   <header class="topbar">
-
     <div class="topbar-left">
-
-      <button class="menu-button" id="menuButton" aria-label="Open menu">
-        ☰
-      </button>
-
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
       <div class="page-heading">
-        <h1>Dashboard</h1>
-        <p>Your YouTube management workspace</p>
+        <h1>Admin Dashboard</h1>
+        <p>Your TUBER GUIDE control centre</p>
       </div>
-
     </div>
 
     <div class="topbar-right">
-
       <div class="secure-label">
         <span class="secure-dot"></span>
         Secure Session
       </div>
-
       <div class="top-avatar" id="topAvatar">U</div>
-
     </div>
-
   </header>
 
   <div class="content">
 
     <!-- WELCOME -->
-
     <section class="welcome">
-
       <div>
-        <h2>Welcome back, <span id="welcomeName">Creator</span>!</h2>
-        <p>Here is your TUBER GUIDE workspace overview.</p>
+        <h2>Welcome back, <span id="welcomeName">Admin</span>!</h2>
+        <p>Manage your creators, campaigns and platform activity from one place.</p>
       </div>
-
-      <div class="date-label" id="todayDate">
-        Loading date...
-      </div>
-
+      <div class="date-label" id="todayDate">Loading date...</div>
     </section>
 
-    <!-- YOUTUBE CONNECTION -->
-
-    <section class="connection-card" id="connect-youtube">
-
-      <div class="connection-info">
-
-        <div class="youtube-icon">▶</div>
-
-        <div>
-          <h3>Connect your YouTube channel</h3>
-          <p>
-            Authorize your Google account to access supported
-            channel information and analytics.
-          </p>
-        </div>
-
-      </div>
-
-      <button class="connect-button" id="connectButton">
-        Connect YouTube →
-      </button>
-
-    </section>
-
-    <!-- CHANNEL OVERVIEW -->
-
+    <!-- PLATFORM OVERVIEW -->
     <div class="section-heading">
-      <h3>Channel Overview</h3>
-      <span>Authorized channel data</span>
+      <h3>Platform Overview</h3>
+      <span>Your business at a glance</span>
     </div>
 
     <section class="stats-grid">
 
       <div class="stat-card">
         <div class="stat-top">
-          <div class="stat-icon icon-blue">♧</div>
+          <div class="stat-icon icon-blue">♙</div>
         </div>
-        <div class="stat-label">Subscribers</div>
-        <div class="stat-value">—</div>
-        <div class="stat-note">Connect a channel to view</div>
+        <div class="stat-label">Total Creators</div>
+        <div class="stat-value" id="totalCreators">—</div>
+        <div class="stat-note">Registered creator accounts</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-top">
-          <div class="stat-icon icon-red">▶</div>
+          <div class="stat-icon icon-red">◈</div>
         </div>
-        <div class="stat-label">Total Videos</div>
-        <div class="stat-value">—</div>
-        <div class="stat-note">Connect a channel to view</div>
+        <div class="stat-label">Active Campaigns</div>
+        <div class="stat-value" id="activeCampaigns">—</div>
+        <div class="stat-note">Currently running campaigns</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-top">
-          <div class="stat-icon icon-purple">◉</div>
+          <div class="stat-icon icon-purple">▶</div>
         </div>
-        <div class="stat-label">Channel Views</div>
-        <div class="stat-value">—</div>
-        <div class="stat-note">Available channel statistics</div>
+        <div class="stat-label">Assigned Videos</div>
+        <div class="stat-value" id="assignedVideos">—</div>
+        <div class="stat-note">Videos assigned to creators</div>
       </div>
 
       <div class="stat-card">
         <div class="stat-top">
           <div class="stat-icon icon-green">◷</div>
         </div>
-        <div class="stat-label">Watch Time</div>
-        <div class="stat-value">—</div>
-        <div class="stat-note">Authorized analytics data</div>
+        <div class="stat-label">Portal Engagement</div>
+        <div class="stat-value" id="portalEngagement">—</div>
+        <div class="stat-note">Engagement tracking status</div>
       </div>
 
     </section>
 
-    <!-- LOWER PANELS -->
-
+    <!-- CAMPAIGNS AND CREATOR ACTIVITY -->
     <section class="lower-grid">
 
-      <div class="panel" id="analytics">
-
+      <div class="panel" id="campaign-overview">
         <div class="panel-header">
-          <h3>Analytics Overview</h3>
-          <span>YouTube Analytics</span>
+          <h3>Campaign Overview</h3>
+          <span>Campaign management</span>
         </div>
 
         <div class="empty-state">
-          <div class="empty-icon">▥</div>
-          <strong>Your analytics will appear here</strong>
+          <div class="empty-icon">◈</div>
+          <strong>Your campaign workspace is ready</strong>
           <p>
-            Connect an eligible YouTube channel and authorize
-            analytics access to view available performance reports.
+            Once Campaign Management is developed, you can
+            monitor active campaigns, assignments and progress here.
           </p>
-          <a href="#connect-youtube" class="text-link">
-            Connect your channel →
-          </a>
+          <span class="text-link">Campaign module coming next</span>
         </div>
-
       </div>
 
-      <div class="panel">
-
+      <div class="panel" id="creator-activity">
         <div class="panel-header">
-          <h3>Quick Access</h3>
-          <span>Workspace</span>
+          <h3>Recent Creator Activity</h3>
+          <span>Creator network</span>
         </div>
 
-        <div class="quick-list">
-
-          <a href="#youtube" class="quick-item">
-            <div class="quick-icon">▶</div>
-            <div class="quick-text">
-              <strong>YouTube Search</strong>
-              <span>Discover videos</span>
-            </div>
-            <div class="quick-arrow">›</div>
+        <div class="empty-state">
+          <div class="empty-icon">♙</div>
+          <strong>Creator activity will appear here</strong>
+          <p>
+            Recently registered creators and their platform
+            activity will be displayed in this section.
+          </p>
+          <a href="creators.html" class="text-link">
+            Manage creators →
           </a>
-
-          <a href="#analytics" class="quick-item">
-            <div class="quick-icon">▥</div>
-            <div class="quick-text">
-              <strong>Analytics</strong>
-              <span>View performance reports</span>
-            </div>
-            <div class="quick-arrow">›</div>
-          </a>
-
-          <a href="#managed-channels" class="quick-item">
-            <div class="quick-icon">♧</div>
-            <div class="quick-text">
-              <strong>Managed Channels</strong>
-              <span>Creator network</span>
-            </div>
-            <div class="quick-arrow">›</div>
-          </a>
-
         </div>
-
       </div>
 
     </section>
 
-    <!-- MODULE PREVIEWS -->
-
+    <!-- QUICK ACTIONS -->
     <div class="section-heading">
-      <h3>Your Workspace</h3>
-      <span>Platform modules</span>
+      <h3>Quick Actions</h3>
+      <span>Frequently used tools</span>
     </div>
 
     <section class="module-preview">
 
-      <div class="module-card" id="youtube">
+      <a class="module-card" href="creators.html">
+        <div class="module-icon">♙</div>
+        <h4>Creator Management</h4>
+        <p>Register creators, manage profiles and maintain your creator network.</p>
+        <span class="module-status">OPEN MODULE →</span>
+      </a>
+
+      <a class="module-card" href="#campaign-overview">
+        <div class="module-icon">◈</div>
+        <h4>Campaign Management</h4>
+        <p>Create campaigns, assign videos and manage creator participation.</p>
+        <span class="module-status">COMING NEXT</span>
+      </a>
+
+      <a class="module-card" href="#youtube">
         <div class="module-icon">▶</div>
-        <h4>YouTube Search & Player</h4>
-        <p>
-          Search YouTube videos and watch supported
-          embedded videos inside TUBER GUIDE.
-        </p>
+        <h4>YouTube Workspace</h4>
+        <p>Access video search, embedded playback and YouTube integration.</p>
         <span class="module-status">MODULE TO BE CONFIGURED</span>
-      </div>
-
-      <div class="module-card" id="managed-channels">
-        <div class="module-icon">♧</div>
-        <h4>Managed Channels</h4>
-        <p>
-          Maintain creator profiles and authorized
-          YouTube channel connections.
-        </p>
-        <span class="module-status">MODULE TO BE CONFIGURED</span>
-      </div>
-
-      <div class="module-card" id="settings">
-        <div class="module-icon">⚙</div>
-        <h4>Account Settings</h4>
-        <p>
-          Manage your TUBER GUIDE account and
-          connected account preferences.
-        </p>
-        <span class="module-status">MODULE TO BE CONFIGURED</span>
-      </div>
+      </a>
 
     </section>
+
+    <!-- YOUTUBE INTEGRATION -->
+    <div class="section-heading" id="youtube">
+      <h3>YouTube Integration</h3>
+      <span>Authorized account connection</span>
+    </div>
+
+    <section class="connection-card" id="connect-youtube">
+      <div class="connection-info">
+        <div class="youtube-icon">▶</div>
+        <div>
+          <h3>Connect your YouTube channel</h3>
+          <p>
+            Google authorization will allow eligible account
+            information and analytics to be accessed with permission.
+          </p>
+        </div>
+      </div>
+
+      <button class="connect-button" id="connectButton">
+        Connect YouTube →
+      </button>
+    </section>
+
+    <!-- ANALYTICS -->
+    <div class="section-heading" id="analytics">
+      <h3>Analytics & Reports</h3>
+      <span>Platform insights</span>
+    </div>
+
+    <section class="panel">
+      <div class="empty-state">
+        <div class="empty-icon">▥</div>
+        <strong>Your analytics workspace</strong>
+        <p>
+          Campaign performance, creator participation and
+          authorized YouTube analytics will be presented here
+          as the relevant modules become available.
+        </p>
+      </div>
+    </section>
+
+    <!-- SETTINGS ANCHOR -->
+    <div id="settings"></div>
 
     <footer class="footer">
       <span>© 2026 TUBER GUIDE. All rights reserved.</span>
@@ -1182,7 +1150,6 @@ a {
     </footer>
 
   </div>
-
 </main>
 
 </div>
