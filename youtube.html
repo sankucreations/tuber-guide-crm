@@ -7,6 +7,7 @@
 <title>YouTube Workspace | TUBER GUIDE</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +59,7 @@ button {
   display:flex;
 }
 
-/* SIDEBAR - PRESERVED FROM DASHBOARD */
+/* SIDEBAR */
 
 .sidebar {
   width:258px;
@@ -305,7 +306,7 @@ button {
   font-weight:800;
 }
 
-/* YOUTUBE CONTENT */
+/* CONTENT */
 
 .content {
   max-width:1550px;
@@ -514,6 +515,11 @@ button {
   border:0;
 }
 
+.player-screen > div {
+  width:100%;
+  height:100%;
+}
+
 .player-placeholder {
   text-align:center;
   padding:20px;
@@ -588,7 +594,12 @@ button {
   color:#ff7a83;
 }
 
-/* DETAILS CARD */
+.action-button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+/* DETAILS */
 
 .details-card {
   padding:21px;
@@ -738,6 +749,8 @@ button {
   color:#ff8189;
 }
 
+/* VIDEO LIBRARY */
+
 .library-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -753,6 +766,7 @@ button {
   background:rgba(255,255,255,.035);
   border:1px solid var(--line);
   border-radius:10px;
+  transition:.2s;
 }
 
 .library-card img {
@@ -790,6 +804,66 @@ button {
   color:#ff737d;
   font-size:17px;
   padding:5px;
+}
+
+.library-playlist-bar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  padding:16px;
+  margin-bottom:16px;
+  background:linear-gradient(120deg,rgba(255,45,65,.10),rgba(255,255,255,.025));
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+
+.playlist-copy strong {
+  display:block;
+  color:var(--text);
+  font-size:13px;
+}
+
+.playlist-copy span {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.playlist-actions {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.playlist-control-button {
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  padding:9px 13px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.playlist-control-button.primary {
+  background:#e6213c;
+  border-color:#e6213c;
+  color:white;
+}
+
+.playlist-control-button:hover {
+  filter:brightness(1.15);
+}
+
+.library-card.is-playing {
+  border-color:#e6213c;
+  background:rgba(230,33,60,.09);
+  box-shadow:0 0 0 1px rgba(230,33,60,.12);
 }
 
 /* FOOTER */
@@ -912,6 +986,19 @@ button {
     font-size:15px;
   }
 
+  .library-playlist-bar {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .playlist-actions {
+    width:100%;
+  }
+
+  .playlist-control-button {
+    flex:1;
+  }
+
   .footer {
     flex-direction:column;
     line-height:1.6;
@@ -925,8 +1012,6 @@ button {
 <div class="overlay" id="overlay"></div>
 
 <div class="app">
-
-<!-- SIDEBAR -->
 
 <aside class="sidebar" id="sidebar">
 
@@ -1001,8 +1086,6 @@ button {
 
 </aside>
 
-<!-- MAIN CONTENT -->
-
 <main class="main">
 
   <header class="topbar">
@@ -1028,8 +1111,6 @@ button {
 
   <div class="content">
 
-    <!-- INTRO -->
-
     <section class="intro">
       <div>
         <h2>Your YouTube <span>Studio</span></h2>
@@ -1040,8 +1121,6 @@ button {
         ● Workspace ready
       </div>
     </section>
-
-    <!-- SEARCH -->
 
     <section class="search-panel">
 
@@ -1076,8 +1155,6 @@ button {
       </p>
 
     </section>
-
-    <!-- VIDEO PLAYER -->
 
     <div class="section-heading">
       <h3>Video Player</h3>
@@ -1156,8 +1233,6 @@ button {
 
     </section>
 
-    <!-- SEARCH RESULTS -->
-
     <div class="section-heading">
       <h3>Search Results</h3>
       <span id="resultCount">No results yet</span>
@@ -1172,8 +1247,6 @@ button {
       </div>
 
     </section>
-
-    <!-- VIDEO LIBRARY -->
 
     <div class="section-heading">
       <h3>My Video Library</h3>
@@ -1293,13 +1366,22 @@ const resultsContainer = document.getElementById("resultsContainer");
 let selectedVideo = null;
 let searchResults = [];
 
-/*
-  This endpoint will be created in the next setup step.
-  Your Google API key will be stored in Cloudflare,
-  not inside this HTML file.
-*/
-
 const YOUTUBE_SEARCH_ENDPOINT = "/api/youtube-search";
+
+/* YOUTUBE PLAYER AND PLAYLIST STATE */
+
+let youtubePlayer = null;
+let youtubeApiReady = false;
+let youtubePlayerReady = false;
+let youtubePlayerCreated = false;
+
+let pendingVideoId = null;
+
+let playlistMode = false;
+let playlistIndex = -1;
+let playlistCompleted = false;
+
+/* YOUTUBE SEARCH FORM */
 
 searchForm.addEventListener("submit", async (event) => {
 
@@ -1307,9 +1389,7 @@ searchForm.addEventListener("submit", async (event) => {
 
   const query = searchInput.value.trim();
 
-  if (!query) {
-    return;
-  }
+  if (!query) return;
 
   searchButton.disabled = true;
   searchButton.textContent = "Searching...";
@@ -1337,6 +1417,7 @@ searchForm.addEventListener("submit", async (event) => {
     }
 
     if (!data.items || data.items.length === 0) {
+
       searchResults = [];
       renderSearchResults();
 
@@ -1386,6 +1467,7 @@ function renderSearchResults() {
 
   resultsContainer.innerHTML = `
     <div class="results-grid">
+
       ${searchResults.map((item, index) => {
 
         const videoId = item.id?.videoId;
@@ -1441,14 +1523,131 @@ function renderSearchResults() {
         `;
 
       }).join("")}
+
     </div>
   `;
 
 }
 
+/* YOUTUBE IFRAME API READY */
+
+function onYouTubeIframeAPIReady() {
+
+  youtubeApiReady = true;
+
+  if (pendingVideoId && !youtubePlayerCreated) {
+    createYoutubePlayer();
+  }
+
+}
+
+/* CREATE THE PLAYER ONLY ONCE */
+
+function createYoutubePlayer() {
+
+  if (
+    !youtubeApiReady ||
+    !window.YT ||
+    !YT.Player ||
+    youtubePlayerCreated
+  ) {
+    return;
+  }
+
+  youtubePlayerCreated = true;
+
+  const playerScreen = document.getElementById("playerScreen");
+
+  playerScreen.innerHTML = `
+    <div id="youtubePlayer"></div>
+  `;
+
+  youtubePlayer = new YT.Player("youtubePlayer", {
+
+    width: "100%",
+    height: "100%",
+
+    playerVars: {
+      autoplay: 1,
+      playsinline: 1,
+      rel: 0,
+      origin: window.location.origin
+    },
+
+    events: {
+
+      onReady: function(event) {
+
+        youtubePlayerReady = true;
+
+        if (pendingVideoId) {
+
+          event.target.loadVideoById(pendingVideoId);
+
+          pendingVideoId = null;
+
+        }
+
+      },
+
+      onStateChange: function(event) {
+
+        if (
+          event.data === YT.PlayerState.ENDED &&
+          playlistMode
+        ) {
+
+          playNextInPlaylist();
+
+        }
+
+      },
+
+      onError: function(event) {
+
+        console.error("YouTube player error:", event.data);
+
+        updatePlaylistStatus(
+          "This video cannot be played. Try another video."
+        );
+
+      }
+
+    }
+
+  });
+
+}
+
+/* UPDATE VIDEO INFORMATION */
+
+function updateVideoInformation(video) {
+
+  document.getElementById("playerTitle").textContent =
+    video.title;
+
+  document.getElementById("playerChannel").textContent =
+    video.channel;
+
+  document.getElementById("detailTitle").textContent =
+    video.title;
+
+  document.getElementById("detailChannel").textContent =
+    video.channel;
+
+  document.getElementById("detailId").textContent =
+    video.id;
+
+  document.getElementById("openYoutubeButton").href =
+    "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id);
+
+  document.getElementById("saveCurrentButton").disabled = false;
+
+}
+
 /* PLAY VIDEO */
 
-function playVideo(item) {
+function playVideo(item, options = {}) {
 
   const videoId = item.id?.videoId;
 
@@ -1466,35 +1665,30 @@ function playVideo(item) {
       ""
   };
 
-  document.getElementById("playerScreen").innerHTML = `
-    <iframe
-      src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}"
-      title="YouTube video player"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-  `;
+  if (!options.fromPlaylist) {
 
-  document.getElementById("playerTitle").textContent =
-    selectedVideo.title;
+    playlistMode = false;
+    playlistIndex = -1;
+    playlistCompleted = false;
 
-  document.getElementById("playerChannel").textContent =
-    selectedVideo.channel;
+    renderLibrary();
 
-  document.getElementById("detailTitle").textContent =
-    selectedVideo.title;
+  }
 
-  document.getElementById("detailChannel").textContent =
-    selectedVideo.channel;
+  updateVideoInformation(selectedVideo);
 
-  document.getElementById("detailId").textContent =
-    selectedVideo.id;
+  pendingVideoId = videoId;
 
-  document.getElementById("openYoutubeButton").href =
-    "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
+  if (youtubePlayerReady && youtubePlayer) {
 
-  document.getElementById("saveCurrentButton").disabled = false;
+    youtubePlayer.loadVideoById(videoId);
+    pendingVideoId = null;
+
+  } else if (youtubeApiReady && !youtubePlayerCreated) {
+
+    createYoutubePlayer();
+
+  }
 
   document.getElementById("playerScreen").scrollIntoView({
     behavior:"smooth",
@@ -1503,7 +1697,116 @@ function playVideo(item) {
 
 }
 
-/* RESULT BUTTON EVENTS */
+/* PLAY A VIDEO FROM THE LIBRARY */
+
+function playLibraryVideo(index) {
+
+  const library = getLibrary();
+
+  if (index < 0 || index >= library.length) return;
+
+  const video = library[index];
+
+  playlistMode = true;
+  playlistIndex = index;
+  playlistCompleted = false;
+
+  selectedVideo = video;
+
+  updateVideoInformation(video);
+
+  updatePlaylistStatus(
+    "Playing " + (index + 1) + " of " + library.length + " videos"
+  );
+
+  renderLibrary();
+
+  playVideo({
+    id: { videoId: video.id },
+    snippet: {
+      title: video.title,
+      channelTitle: video.channel,
+      thumbnails: {
+        medium: { url: video.thumbnail }
+      }
+    }
+  }, {
+    fromPlaylist: true
+  });
+
+}
+
+/* PLAY ALL */
+
+function playAllVideos() {
+
+  const library = getLibrary();
+
+  if (!library.length) return;
+
+  playLibraryVideo(0);
+
+}
+
+/* PLAY NEXT */
+
+function playNextInPlaylist() {
+
+  if (!playlistMode) return;
+
+  const library = getLibrary();
+  const nextIndex = playlistIndex + 1;
+
+  if (nextIndex < library.length) {
+
+    playLibraryVideo(nextIndex);
+
+  } else {
+
+    playlistMode = false;
+    playlistCompleted = true;
+
+    updatePlaylistStatus("Playlist completed");
+
+    renderLibrary();
+
+  }
+
+}
+
+/* PLAY PREVIOUS */
+
+function playPreviousInPlaylist() {
+
+  const library = getLibrary();
+
+  if (!library.length) return;
+
+  if (playlistIndex > 0) {
+
+    playLibraryVideo(playlistIndex - 1);
+
+  } else if (playlistIndex === 0) {
+
+    playLibraryVideo(0);
+
+  }
+
+}
+
+/* PLAYLIST STATUS */
+
+function updatePlaylistStatus(message) {
+
+  const status = document.getElementById("playlistStatus");
+
+  if (status) {
+    status.textContent = message;
+  }
+
+}
+
+/* SEARCH RESULT BUTTON EVENTS */
 
 resultsContainer.addEventListener("click", (event) => {
 
@@ -1512,18 +1815,27 @@ resultsContainer.addEventListener("click", (event) => {
   const saveButton = event.target.closest("[data-save-index]");
 
   if (playButton) {
+
     const item = searchResults[Number(playButton.dataset.playIndex)];
+
     if (item) playVideo(item);
+
   }
 
   if (thumbnail) {
+
     const item = searchResults[Number(thumbnail.dataset.videoIndex)];
+
     if (item) playVideo(item);
+
   }
 
   if (saveButton) {
+
     const item = searchResults[Number(saveButton.dataset.saveIndex)];
+
     if (item) saveVideo(item);
+
   }
 
 });
@@ -1535,12 +1847,20 @@ const LIBRARY_KEY = "tuberGuideVideoLibrary";
 function getLibrary() {
 
   try {
-    return JSON.parse(localStorage.getItem(LIBRARY_KEY)) || [];
+
+    const saved = JSON.parse(localStorage.getItem(LIBRARY_KEY));
+
+    return Array.isArray(saved) ? saved : [];
+
   } catch {
+
     return [];
+
   }
 
 }
+
+/* SAVE SEARCH RESULT */
 
 function saveVideo(item) {
 
@@ -1552,26 +1872,36 @@ function saveVideo(item) {
   const library = getLibrary();
 
   if (library.some(video => video.id === videoId)) {
+
     alert("This video is already in your library.");
     return;
+
   }
 
   library.unshift({
-    id:videoId,
-    title:snippet.title || "YouTube Video",
-    channel:snippet.channelTitle || "Unknown Channel",
+
+    id: videoId,
+
+    title: snippet.title || "YouTube Video",
+
+    channel: snippet.channelTitle || "Unknown Channel",
+
     thumbnail:
       snippet.thumbnails?.medium?.url ||
       snippet.thumbnails?.default?.url ||
       ""
+
   });
 
   localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
 
   renderLibrary();
+
   alert("Video saved to your library.");
 
 }
+
+/* SAVE CURRENTLY PLAYING VIDEO */
 
 document.getElementById("saveCurrentButton").addEventListener("click", () => {
 
@@ -1580,8 +1910,10 @@ document.getElementById("saveCurrentButton").addEventListener("click", () => {
   const library = getLibrary();
 
   if (library.some(video => video.id === selectedVideo.id)) {
+
     alert("This video is already in your library.");
     return;
+
   }
 
   library.unshift(selectedVideo);
@@ -1589,6 +1921,7 @@ document.getElementById("saveCurrentButton").addEventListener("click", () => {
   localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
 
   renderLibrary();
+
   alert("Video saved to your library.");
 
 });
@@ -1598,10 +1931,12 @@ document.getElementById("saveCurrentButton").addEventListener("click", () => {
 function renderLibrary() {
 
   const library = getLibrary();
+
   const container = document.getElementById("libraryContainer");
 
   document.getElementById("libraryCount").textContent =
-    library.length + (library.length === 1 ? " saved video" : " saved videos");
+    library.length +
+    (library.length === 1 ? " saved video" : " saved videos");
 
   if (!library.length) {
 
@@ -1614,30 +1949,91 @@ function renderLibrary() {
     `;
 
     return;
+
+  }
+
+  let playlistMessage = library.length + " videos · Ready to play";
+
+  if (playlistMode && playlistIndex >= 0) {
+
+    playlistMessage =
+      "Playing " + (playlistIndex + 1) + " of " + library.length + " videos";
+
+  } else if (playlistCompleted) {
+
+    playlistMessage = "Playlist completed";
+
   }
 
   container.innerHTML = `
+
+    <div class="library-playlist-bar">
+
+      <div class="playlist-copy">
+
+        <strong>My Playlist</strong>
+
+        <span id="playlistStatus">
+          ${escapeHTML(playlistMessage)}
+        </span>
+
+      </div>
+
+      <div class="playlist-actions">
+
+        <button
+          class="playlist-control-button"
+          id="playlistPrevious"
+          title="Previous video"
+        >|◀ Previous</button>
+
+        <button
+          class="playlist-control-button primary"
+          id="playlistPlayAll"
+        >▶ Play All</button>
+
+        <button
+          class="playlist-control-button"
+          id="playlistNext"
+          title="Next video"
+        >Next ▶|</button>
+
+      </div>
+
+    </div>
+
     <div class="library-grid">
 
       ${library.map((video, index) => `
 
-        <div class="library-card">
+        <div
+          class="library-card ${playlistMode && playlistIndex === index ? "is-playing" : ""}"
+          data-library-card="${index}"
+        >
 
           <img
             src="${escapeHTML(video.thumbnail || "")}"
             alt="Video thumbnail"
+            loading="lazy"
             data-library-play="${index}"
           >
 
           <div class="library-info">
+
             <strong>${escapeHTML(video.title)}</strong>
-            <span>${escapeHTML(video.channel)}</span>
+
+            <span>
+              ${escapeHTML(video.channel)}
+              ${playlistMode && playlistIndex === index ? " · NOW PLAYING" : ""}
+            </span>
+
           </div>
 
           <button
             class="remove-button"
             data-remove-index="${index}"
             title="Remove video"
+            aria-label="Remove video"
           >×</button>
 
         </div>
@@ -1645,44 +2041,91 @@ function renderLibrary() {
       `).join("")}
 
     </div>
+
   `;
 
 }
+
+/* LIBRARY BUTTON EVENTS */
 
 document.getElementById("libraryContainer").addEventListener("click", (event) => {
 
   const play = event.target.closest("[data-library-play]");
   const remove = event.target.closest("[data-remove-index]");
 
-  if (play) {
+  const playAllButton = event.target.closest("#playlistPlayAll");
+  const previousButton = event.target.closest("#playlistPrevious");
+  const nextButton = event.target.closest("#playlistNext");
 
-    const video = getLibrary()[Number(play.dataset.libraryPlay)];
+  if (playAllButton) {
 
-    if (video) {
+    playAllVideos();
+    return;
 
-      playVideo({
-        id:{videoId:video.id},
-        snippet:{
-          title:video.title,
-          channelTitle:video.channel,
-          thumbnails:{
-            medium:{url:video.thumbnail}
-          }
-        }
-      });
+  }
+
+  if (previousButton) {
+
+    playPreviousInPlaylist();
+    return;
+
+  }
+
+  if (nextButton) {
+
+    if (!playlistMode) {
+
+      playAllVideos();
+
+    } else {
+
+      playNextInPlaylist();
 
     }
+
+    return;
+
+  }
+
+  if (play) {
+
+    playLibraryVideo(Number(play.dataset.libraryPlay));
+    return;
 
   }
 
   if (remove) {
 
     const index = Number(remove.dataset.removeIndex);
+
     const library = getLibrary();
+
+    if (index < 0 || index >= library.length) return;
+
+    const removedVideo = library[index];
 
     library.splice(index, 1);
 
     localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
+
+    if (playlistMode) {
+
+      if (removedVideo.id === selectedVideo?.id) {
+
+        playlistMode = false;
+        playlistIndex = -1;
+
+        if (youtubePlayer && youtubePlayerReady) {
+          youtubePlayer.stopVideo();
+        }
+
+      } else if (index < playlistIndex) {
+
+        playlistIndex--;
+
+      }
+
+    }
 
     renderLibrary();
 
@@ -1695,11 +2138,13 @@ document.getElementById("libraryContainer").addEventListener("click", (event) =>
 function escapeHTML(value) {
 
   return String(value ?? "").replace(/[&<>"']/g, character => ({
+
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#39;"
+
   })[character]);
 
 }
@@ -1713,4 +2158,3 @@ renderLibrary();
 
 </body>
 </html>
-
