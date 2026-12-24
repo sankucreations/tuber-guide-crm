@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Dashboard | TUBER GUIDE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+  --bg:#07101f;
+  --sidebar:#0a1729;
+  --panel:#101e32;
+  --panel2:#13243b;
+  --red:#ed2634;
+  --red-soft:rgba(237,38,52,.13);
+  --text:#f7f9fc;
+  --muted:#91a1b7;
+  --border:rgba(255,255,255,.075);
+  --green:#22c58b;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  background:
+    radial-gradient(circle at 80% 0%,rgba(237,38,52,.07),transparent 28%),
+    var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+
+button { font:inherit; cursor:pointer; }
+a { color:inherit; text-decoration:none; }
+
+.sidebar {
+  position:fixed;
+  left:0; top:0; bottom:0;
+  width:258px;
+  padding:25px 17px;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  z-index:20;
+  transition:transform .3s ease;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:5px 8px 29px;
+}
+
+.brand-icon {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#ff3544,#b90e22);
+  box-shadow:0 7px 22px rgba(237,38,52,.25);
+}
+
+.brand-icon i { width:21px; height:21px; }
+
+.brand-name {
+  font-family:'Outfit',sans-serif;
+  font-weight:800;
+  font-size:19px;
+  letter-spacing:.3px;
+}
+
+.brand-name span { color:var(--red); }
+
+.portal-label {
+  color:#687c96;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  padding:0 12px;
+  margin-bottom:12px;
+}
+
+.nav-menu {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.nav-link {
+  width:100%;
+  border:1px solid transparent;
+  background:transparent;
+  color:#9aabc0;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px 13px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:600;
+  text-align:left;
+  transition:.2s;
+}
+
+.nav-link i { width:18px; height:18px; }
+
+.nav-link:hover {
+  background:rgba(255,255,255,.04);
+  color:white;
+}
+
+.nav-link.active {
+  color:white;
+  background:linear-gradient(90deg,rgba(237,38,52,.19),rgba(237,38,52,.04));
+  border-color:rgba(237,38,52,.2);
+}
+
+.nav-link.active i { color:var(--red); }
+
+.sidebar-bottom {
+  margin-top:auto;
+  border-top:1px solid var(--border);
+  padding-top:18px;
+}
+
+.creator-mini {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px 9px;
+  margin-bottom:8px;
+}
+
+.avatar {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ed2634,#6e1b37);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  color:white;
+}
+
+.creator-mini strong { font-size:12px; display:block; }
+.creator-mini small { color:var(--muted); font-size:10px; }
+
+.logout { color:#ff7b83; }
+
+.main {
+  margin-left:258px;
+  min-height:100vh;
+  padding:34px 38px 50px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:35px;
+}
+
+.page-heading h1 {
+  font-family:'Outfit',sans-serif;
+  font-size:27px;
+  font-weight:700;
+}
+
+.page-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:6px;
+}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.status-pill {
+  border:1px solid rgba(34,197,139,.2);
+  background:rgba(34,197,139,.08);
+  color:#57d9aa;
+  padding:8px 12px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.menu-toggle {
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:white;
+  padding:9px;
+  border-radius:9px;
+}
+
+.section { display:none; }
+.section.active { display:block; }
+
+.welcome-card {
+  background:
+    radial-gradient(circle at 90% 20%,rgba(237,38,52,.25),transparent 30%),
+    linear-gradient(120deg,#14243a,#101b2d);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:30px;
+  margin-bottom:25px;
+  position:relative;
+  overflow:hidden;
+}
+
+.welcome-card h2 {
+  font-family:'Outfit',sans-serif;
+  font-size:27px;
+  margin-bottom:9px;
+}
+
+.welcome-card p {
+  color:#a9b7c9;
+  font-size:13px;
+  line-height:1.7;
+  max-width:560px;
+}
+
+.welcome-tag {
+  display:inline-block;
+  background:var(--red-soft);
+  color:#ff6872;
+  border:1px solid rgba(237,38,52,.2);
+  border-radius:30px;
+  padding:6px 11px;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:16px;
+  letter-spacing:.6px;
+}
+
+.section-title {
+  font-family:'Outfit',sans-serif;
+  font-size:17px;
+  margin:28px 0 15px;
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+
+.stat-card,.panel {
+  background:linear-gradient(145deg,rgba(19,36,59,.96),rgba(14,27,45,.96));
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+
+.stat-card { padding:19px; }
+
+.stat-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.stat-icon {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:var(--red-soft);
+  color:#ff6872;
+}
+
+.stat-icon i { width:18px; height:18px; }
+
+.stat-label { color:var(--muted); font-size:11px; }
+
+.stat-value {
+  font-family:'Outfit',sans-serif;
+  font-size:25px;
+  font-weight:700;
+}
+
+.stat-note {
+  color:#72849c;
+  font-size:10px;
+  margin-top:5px;
+}
+
+.content-grid {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:16px;
+}
+
+.panel { padding:21px; }
+
+.panel-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.panel-heading h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:15px;
+}
+
+.panel-heading span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.empty-state {
+  text-align:center;
+  padding:29px 15px;
+  border:1px dashed rgba(255,255,255,.11);
+  border-radius:11px;
+}
+
+.empty-icon {
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  background:rgba(255,255,255,.05);
+  display:grid;
+  place-items:center;
+  margin:0 auto 12px;
+  color:#9aabc0;
+}
+
+.empty-state h4 { font-size:13px; margin-bottom:7px; }
+.empty-state p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.action-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.action-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:19px;
+  border-radius:13px;
+  text-align:left;
+  color:white;
+  transition:.2s;
+}
+
+.action-card:hover {
+  border-color:rgba(237,38,52,.4);
+  transform:translateY(-2px);
+}
+
+.action-card i {
+  color:#ff5966;
+  width:21px;
+  height:21px;
+  margin-bottom:13px;
+}
+
+.action-card h4 { font-size:13px; margin-bottom:6px; }
+.action-card p { color:var(--muted); font-size:10px; line-height:1.6; }
+
+.page-card {
+  background:linear-gradient(145deg,#13243b,#0e1b2d);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:24px;
+  margin-top:20px;
+}
+
+.page-card h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:18px;
+  margin-bottom:9px;
+}
+
+.page-card > p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.info-row {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  border-bottom:1px solid var(--border);
+  padding:16px 0;
+}
+
+.info-row:last-child { border-bottom:0; }
+.info-row i { color:#ff6570; width:19px; }
+.info-row strong { font-size:12px; display:block; }
+.info-row small { font-size:10px; color:var(--muted); }
+
+.primary-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:linear-gradient(135deg,#f13644,#c9152b);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  font-size:12px;
+  font-weight:700;
+  margin-top:17px;
+}
+
+.primary-btn:hover { filter:brightness(1.1); }
+
+.placeholder-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:20px;
+}
+
+.placeholder-item {
+  padding:18px;
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.placeholder-item i {
+  color:#ff6570;
+  margin-bottom:12px;
+  width:20px;
+}
+
+.placeholder-item h4 { font-size:12px; margin-bottom:6px; }
+.placeholder-item p { color:var(--muted); font-size:11px; line-height:1.6; }
+
+.footer-note {
+  text-align:center;
+  color:#61748d;
+  font-size:10px;
+  margin-top:35px;
+}
+
+@media(max-width:1100px) {
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .action-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:800px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; padding:25px 20px 40px; }
+  .menu-toggle { display:grid; place-items:center; }
+  .content-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:520px) {
+  .main { padding:20px 14px 35px; }
+  .topbar { align-items:flex-start; }
+  .page-heading h1 { font-size:22px; }
+  .page-heading p { font-size:11px; }
+  .status-pill { display:none; }
+  .welcome-card { padding:23px 19px; }
+  .welcome-card h2 { font-size:23px; }
+  .stats-grid { gap:10px; }
+  .stat-card { padding:14px; }
+  .stat-value { font-size:21px; }
+  .action-grid,.placeholder-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i data-lucide="play"></i></div>
+    <div class="brand-name">TUBER <span>GUIDE</span></div>
+  </div>
+
+  <div class="portal-label">CREATOR WORKSPACE</div>
+
+  <nav class="nav-menu">
+    <button class="nav-link active" data-section="dashboard">
+      <i data-lucide="layout-dashboard"></i> Dashboard
+    </button>
+    <button class="nav-link" data-section="explore">
+      <i data-lucide="youtube"></i> Explore Videos
+    </button>
+    <button class="nav-link" data-section="channel">
+      <i data-lucide="radio-tower"></i> My YouTube Channel
+    </button>
+    <button class="nav-link" data-section="analytics">
+      <i data-lucide="chart-no-axes-combined"></i> My Analytics
+    </button>
+    <button class="nav-link" data-section="campaigns">
+      <i data-lucide="megaphone"></i> Campaign Marketplace
+    </button>
+    <button class="nav-link" data-section="wallet">
+      <i data-lucide="wallet"></i> My Wallet
+    </button>
+    <button class="nav-link" data-section="profile">
+      <i data-lucide="user-round"></i> My Profile
+    </button>
+    <button class="nav-link" data-section="settings">
+      <i data-lucide="settings"></i> Settings
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="creator-mini">
+      <div class="avatar">C</div>
+      <div>
+        <strong>Creator Account</strong>
+        <small>Welcome to TUBER GUIDE</small>
+      </div>
+    </div>
+    <a href="index.html" class="nav-link logout">
+      <i data-lucide="log-out"></i> Logout
+    </a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:13px">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="page-heading">
+        <h1 id="pageTitle">Creator Dashboard</h1>
+        <p id="pageSubtitle">Your creator workspace at a glance.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill">● CREATOR PORTAL</span>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="section active" id="dashboard">
+    <div class="welcome-card">
+      <div class="welcome-tag">YOUR CREATOR JOURNEY STARTS HERE</div>
+      <h2>Welcome to TUBER GUIDE!</h2>
+      <p>
+        Your personal creator workspace is ready. Connect your YouTube
+        channel, explore videos, discover campaigns and track your
+        creator activities from one place.
+      </p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">YouTube Subscribers</span>
+          <span class="stat-icon"><i data-lucide="users"></i></span>
+        </div>
+        <div class="stat-value">--</div>
+        <div class="stat-note">Connect your YouTube account</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Published Videos</span>
+          <span class="stat-icon"><i data-lucide="video"></i></span>
+        </div>
+        <div class="stat-value">--</div>
+        <div class="stat-note">Your channel video count</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Active Campaigns</span>
+          <span class="stat-icon"><i data-lucide="megaphone"></i></span>
+        </div>
+        <div class="stat-value">--</div>
+        <div class="stat-note">Campaigns you participate in</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Wallet Balance</span>
+          <span class="stat-icon"><i data-lucide="wallet"></i></span>
+        </div>
+        <div class="stat-value">₹ --</div>
+        <div class="stat-note">Your eligible campaign earnings</div>
+      </div>
+    </div>
+
+    <h3 class="section-title">Quick Access</h3>
+
+    <div class="action-grid">
+      <button class="action-card" data-go="explore">
+        <i data-lucide="search"></i>
+        <h4>Explore Videos</h4>
+        <p>Discover and watch YouTube videos.</p>
+      </button>
+
+      <button class="action-card" data-go="channel">
+        <i data-lucide="radio-tower"></i>
+        <h4>Connect YouTube</h4>
+        <p>Connect and view your YouTube channel.</p>
+      </button>
+
+      <button class="action-card" data-go="analytics">
+        <i data-lucide="chart-no-axes-combined"></i>
+        <h4>View Analytics</h4>
+        <p>Understand your channel performance.</p>
+      </button>
+
+      <button class="action-card" data-go="campaigns">
+        <i data-lucide="megaphone"></i>
+        <h4>Find Campaigns</h4>
+        <p>Discover available brand opportunities.</p>
+      </button>
+
+      <button class="action-card" data-go="wallet">
+        <i data-lucide="wallet"></i>
+        <h4>My Wallet</h4>
+        <p>Track approved earnings and payments.</p>
+      </button>
+
+      <button class="action-card" data-go="profile">
+        <i data-lucide="user-round"></i>
+        <h4>My Profile</h4>
+        <p>View your creator account information.</p>
+      </button>
+    </div>
+
+    <h3 class="section-title">Recent Activity</h3>
+    <div class="panel">
+      <div class="empty-state">
+        <div class="empty-icon"><i data-lucide="activity"></i></div>
+        <h4>No activity yet</h4>
+        <p>Your creator activities will appear here once your account is connected and you start using the portal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="section" id="explore">
+    <div class="page-card">
+      <h3>Explore Videos</h3>
+      <p>Discover YouTube videos through the TUBER GUIDE creator workspace. Video search and embedded playback will be connected in a later development step.</p>
+      <div class="placeholder-grid">
+        <div class="placeholder-item">
+          <i data-lucide="search"></i>
+          <h4>Video Discovery</h4>
+          <p>Search videos by keyword, title or category.</p>
+        </div>
+        <div class="placeholder-item">
+          <i data-lucide="play-circle"></i>
+          <h4>Embedded Player</h4>
+          <p>Watch videos using the official YouTube player.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNEL -->
+  <section class="section" id="channel">
+    <div class="page-card">
+      <h3>My YouTube Channel</h3>
+      <p>Connect your Google account to identify and display your YouTube channel.</p>
+      <div class="info-row">
+        <i data-lucide="user-round"></i>
+        <div><strong>Channel Name</strong><small>Not connected</small></div>
+      </div>
+      <div class="info-row">
+        <i data-lucide="link"></i>
+        <div><strong>Channel URL</strong><small>Will appear after connection</small></div>
+      </div>
+      <div class="info-row">
+        <i data-lucide="users"></i>
+        <div><strong>Subscribers</strong><small>Available after authorized connection</small></div>
+      </div>
+      <p style="margin-top:15px">Google OAuth connection will be developed in a later step.</p>
+    </div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section class="section" id="analytics">
+    <div class="page-card">
+      <h3>My Analytics</h3>
+      <p>Your authorized YouTube channel performance will be displayed here after connecting your account and granting the required permissions.</p>
+      <div class="placeholder-grid">
+        <div class="placeholder-item">
+          <i data-lucide="eye"></i>
+          <h4>Channel Views</h4>
+          <p>Authorized channel view statistics.</p>
+        </div>
+        <div class="placeholder-item">
+          <i data-lucide="clock"></i>
+          <h4>Watch Time</h4>
+          <p>Eligible channel watch-time metrics.</p>
+        </div>
+        <div class="placeholder-item">
+          <i data-lucide="users"></i>
+          <h4>Subscribers Gained</h4>
+          <p>Available subscriber performance metrics.</p>
+        </div>
+        <div class="placeholder-item">
+          <i data-lucide="trending-up"></i>
+          <h4>Video Performance</h4>
+          <p>Performance information for your content.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPAIGNS -->
+  <section class="section" id="campaigns">
+    <div class="page-card">
+      <h3>Campaign Marketplace</h3>
+      <p>Discover brand opportunities and independent creator assignments. Campaign applications, deliverables and approvals will be managed here.</p>
+      <div class="placeholder-grid">
+        <div class="placeholder-item">
+          <i data-lucide="compass"></i>
+          <h4>Discover Campaigns</h4>
+          <p>Browse available brand and creator opportunities.</p>
+        </div>
+        <div class="placeholder-item">
+          <i data-lucide="clipboard-check"></i>
+          <h4>My Applications</h4>
+          <p>Track campaign applications and task status.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WALLET -->
+  <section class="section" id="wallet">
+    <div class="page-card">
+      <h3>My Wallet</h3>
+      <p>Track your eligible campaign earnings and payment records.</p>
+      <div class="placeholder-grid">
+        <div class="placeholder-item">
+          <i data-lucide="wallet"></i>
+          <h4>Available Balance</h4>
+          <p>Your approved and available earnings.</p>
+        </div>
+        <div class="placeholder-item">
+          <i data-lucide="hourglass"></i>
+          <h4>Pending Payments</h4>
+          <p>Payments awaiting campaign approval.</p>
+        </div>
+        <div class="placeholder-item">
+          <i data-lucide="receipt"></i>
+          <h4>Payment History</h4>
+          <p>Your completed payment records.</p>
+        </div>
+        <div class="placeholder-item">
+          <i data-lucide="landmark"></i>
+          <h4>Payout Requests</h4>
+          <p>Eligible payout request information.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="section" id="profile">
+    <div class="page-card">
+      <h3>My Profile</h3>
+      <p>Your registered creator information will be displayed here.</p>
+      <div class="info-row">
+        <i data-lucide="user"></i>
+        <div><strong>Full Name</strong><small>Creator account information</small></div>
+      </div>
+      <div class="info-row">
+        <i data-lucide="mail"></i>
+        <div><strong>Email Address</strong><small>Registered email address</small></div>
+      </div>
+      <div class="info-row">
+        <i data-lucide="phone"></i>
+        <div><strong>Phone Number</strong><small>Registered contact number</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="section" id="settings">
+    <div class="page-card">
+      <h3>Settings</h3>
+      <p>Manage your creator account preferences and connected services.</p>
+      <div class="info-row">
+        <i data-lucide="shield-check"></i>
+        <div><strong>Account Security</strong><small>Account authentication and security settings.</small></div>
+      </div>
+      <div class="info-row">
+        <i data-lucide="youtube"></i>
+        <div><strong>YouTube Connection</strong><small>Manage authorized YouTube access.</small></div>
+      </div>
+      <div class="info-row">
+        <i data-lucide="bell"></i>
+        <div><strong>Notifications</strong><small>Creator account notifications.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    TUBER GUIDE · CREATOR WORKSPACE
+  </div>
+
+</main>
+
+<script>
+const navLinks = document.querySelectorAll('.nav-link[data-section]');
+const sections = document.querySelectorAll('.section');
+const pageTitle = document.getElementById('pageTitle');
+const pageSubtitle = document.getElementById('pageSubtitle');
+const sidebar = document.getElementById('sidebar');
+
+const pageInfo = {
+  dashboard: ['Creator Dashboard','Your creator workspace at a glance.'],
+  explore: ['Explore Videos','Discover videos on YouTube.'],
+  channel: ['My YouTube Channel','Your connected YouTube identity.'],
+  analytics: ['My Analytics','Understand your channel performance.'],
+  campaigns: ['Campaign Marketplace','Discover creator opportunities.'],
+  wallet: ['My Wallet','Your eligible earnings and payments.'],
+  profile: ['My Profile','Manage your creator information.'],
+  settings: ['Settings','Manage your account preferences.']
+};
+
+function showSection(sectionId) {
+  if (!pageInfo[sectionId]) return;
+
+  sections.forEach(section => {
+    section.classList.toggle('active', section.id === sectionId);
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.dataset.section === sectionId);
+  });
+
+  pageTitle.textContent = pageInfo[sectionId][0];
+  pageSubtitle.textContent = pageInfo[sectionId][1];
+
+  sidebar.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+navLinks.forEach(link => {
+  link.addEventListener('click', () => showSection(link.dataset.section));
+});
+
+document.querySelectorAll('[data-go]').forEach(button => {
+  button.addEventListener('click', () => showSection(button.dataset.go));
+});
+
+document.getElementById('menuToggle').addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+});
+
+document.addEventListener('click', event => {
+  if (window.innerWidth <= 800 &&
+      !sidebar.contains(event.target) &&
+      !document.getElementById('menuToggle').contains(event.target)) {
+    sidebar.classList.remove('open');
+  }
+});
+
+lucide.createIcons();
+</script>
+
+</body>
+</html>
