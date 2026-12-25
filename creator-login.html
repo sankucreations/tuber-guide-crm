@@ -6,486 +6,833 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Creator Login | TUBER GUIDE</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#07101f;
-  --panel:#101e32;
-  --red:#ed2634;
-  --text:#f7f9fc;
-  --muted:#91a1b7;
-  --border:rgba(255,255,255,.09);
+    --bg: #080d19;
+    --panel: #101a2d;
+    --red: #f04452;
+    --red-dark: #c9273a;
+    --text: #f4f6fc;
+    --muted: #929db2;
+    --border: rgba(255,255,255,.09);
 }
 
-* { box-sizing:border-box; margin:0; padding:0; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-  background:
-    radial-gradient(circle at 15% 15%,rgba(237,38,52,.13),transparent 30%),
-    radial-gradient(circle at 85% 85%,rgba(21,94,150,.12),transparent 30%),
-    var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(240,68,82,.16), transparent 36%),
+        radial-gradient(ellipse at 90% 85%, rgba(37,91,160,.16), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
 }
 
-.container {
-  width:100%;
-  max-width:440px;
+.page {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(16,26,45,.78);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 30px 100px rgba(0,0,0,.48);
+    backdrop-filter: blur(20px);
 }
 
-.brand {
-  text-align:center;
-  margin-bottom:27px;
+/* LEFT BRAND PANEL */
+
+.brand-panel {
+    padding: 55px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(145deg, rgba(240,68,82,.16), transparent 55%),
+        #0d172a;
 }
 
-.brand-icon {
-  width:53px;
-  height:53px;
-  display:grid;
-  place-items:center;
-  margin:0 auto 13px;
-  border-radius:16px;
-  background:linear-gradient(135deg,#ff3544,#b90e22);
-  box-shadow:0 8px 28px rgba(237,38,52,.25);
-  font-size:25px;
+.brand-panel::before {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(240,68,82,.18);
+    right: -140px;
+    bottom: -100px;
+    box-shadow:
+        0 0 0 35px rgba(240,68,82,.025),
+        0 0 0 75px rgba(240,68,82,.02);
 }
 
-.brand h1 {
-  font-family:'Outfit',sans-serif;
-  font-size:25px;
-  font-weight:800;
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
-.brand h1 span { color:var(--red); }
-
-.brand p {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:7px;
+.logo span {
+    color: var(--red);
 }
 
-.card {
-  background:linear-gradient(145deg,rgba(19,36,59,.98),rgba(12,25,43,.98));
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:29px;
-  box-shadow:0 20px 65px rgba(0,0,0,.25);
+.logo-sub {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 5px;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 65px;
+    margin-bottom: 55px;
+}
+
+.brand-content .tag {
+    display: inline-block;
+    color: #ff8790;
+    background: rgba(240,68,82,.12);
+    border: 1px solid rgba(240,68,82,.24);
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+.brand-content h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(35px, 4vw, 48px);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.brand-content h1 span {
+    color: var(--red);
+}
+
+.brand-content p {
+    max-width: 390px;
+    color: #9ca9bd;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 32px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c4ccda;
+    font-size: 13px;
+}
+
+.feature-icon {
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: #ff7d88;
+    background: rgba(240,68,82,.13);
+}
+
+.brand-footer {
+    color: #66748c;
+    font-size: 11px;
+    letter-spacing: .5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.login-panel {
+    padding: 55px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-heading {
+    margin-bottom: 30px;
+}
+
+.login-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    margin-bottom: 9px;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .tabs {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  background:#091629;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:4px;
-  margin-bottom:25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(0,0,0,.23);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 5px;
+    margin-bottom: 27px;
 }
 
 .tab {
-  padding:11px 8px;
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  border-radius:7px;
-  font-weight:700;
-  font-size:12px;
-  cursor:pointer;
+    border: none;
+    background: transparent;
+    color: #929db2;
+    padding: 12px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
 }
 
 .tab.active {
-  color:white;
-  background:linear-gradient(135deg,#ed2634,#c9152b);
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: white;
+    box-shadow: 0 5px 18px rgba(240,68,82,.22);
 }
 
-.form-title {
-  font-family:'Outfit',sans-serif;
-  font-size:21px;
-  margin-bottom:7px;
+.form-group {
+    margin-bottom: 19px;
 }
 
-.form-description {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-  margin-bottom:23px;
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: #d3d9e5;
+    font-weight: 600;
+    margin-bottom: 9px;
 }
 
-.field { margin-bottom:16px; }
-
-label {
-  display:block;
-  color:#c7d2e0;
-  font-size:11px;
-  font-weight:700;
-  margin-bottom:8px;
+.form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(5,11,22,.62);
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .25s;
 }
 
-input {
-  width:100%;
-  padding:13px 14px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  outline:none;
-  background:#091629;
-  color:white;
-  font-family:inherit;
-  font-size:13px;
-  transition:.2s;
+.form-group input::placeholder {
+    color: #65728a;
 }
 
-input:focus {
-  border-color:var(--red);
-  box-shadow:0 0 0 3px rgba(237,38,52,.1);
-}
-
-input::placeholder { color:#61748d; }
-
-.submit-btn {
-  width:100%;
-  padding:13px;
-  border:0;
-  border-radius:9px;
-  color:white;
-  font-weight:700;
-  font-size:13px;
-  background:linear-gradient(135deg,#f13644,#c9152b);
-  cursor:pointer;
-  margin-top:5px;
-}
-
-.submit-btn:disabled {
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-.message {
-  display:none;
-  padding:12px;
-  border-radius:9px;
-  font-size:12px;
-  line-height:1.6;
-  margin-bottom:17px;
-}
-
-.message.error {
-  display:block;
-  color:#ff8991;
-  background:rgba(237,38,52,.1);
-  border:1px solid rgba(237,38,52,.2);
-}
-
-.message.success {
-  display:block;
-  color:#68dfb2;
-  background:rgba(34,197,139,.09);
-  border:1px solid rgba(34,197,139,.2);
+.form-group input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(240,68,82,.10);
 }
 
 .forgot {
-  display:block;
-  text-align:right;
-  color:#ff737d;
-  font-size:11px;
-  margin-top:-5px;
-  margin-bottom:16px;
-  cursor:pointer;
-  background:none;
-  border:0;
+    display: block;
+    text-align: right;
+    color: #ff7b85;
+    font-size: 12px;
+    text-decoration: none;
+    margin-top: -5px;
+    margin-bottom: 23px;
+    cursor: pointer;
 }
 
-.note {
-  color:#72849c;
-  text-align:center;
-  font-size:10px;
-  line-height:1.7;
-  margin-top:20px;
+.forgot:hover {
+    color: white;
 }
 
-.back-link {
-  display:block;
-  text-align:center;
-  color:#91a1b7;
-  font-size:11px;
-  text-decoration:none;
-  margin-top:20px;
+.submit-btn {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f04452, #c9273a);
+    color: white;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .5px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(240,68,82,.22);
+    transition: .25s;
 }
 
-.back-link:hover { color:white; }
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(240,68,82,.32);
+}
 
-@media(max-width:480px) {
-  body { padding:15px; }
-  .card { padding:22px 18px; }
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    display: none;
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.message.success {
+    display: block;
+    color: #7ce3b1;
+    background: rgba(34,197,130,.10);
+    border: 1px solid rgba(34,197,130,.2);
+}
+
+.message.error {
+    display: block;
+    color: #ff929a;
+    background: rgba(240,68,82,.10);
+    border: 1px solid rgba(240,68,82,.2);
+}
+
+.bottom-note {
+    text-align: center;
+    color: #64728a;
+    font-size: 11px;
+    margin-top: 29px;
+}
+
+.bottom-note span {
+    color: #aab5c7;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width: 800px) {
+    body {
+        padding: 16px;
+    }
+
+    .page {
+        grid-template-columns: 1fr;
+        max-width: 510px;
+    }
+
+    .brand-panel {
+        padding: 30px;
+    }
+
+    .brand-content {
+        margin: 35px 0;
+    }
+
+    .brand-content h1 {
+        font-size: 34px;
+    }
+
+    .features {
+        gap: 11px;
+    }
+
+    .brand-footer {
+        margin-top: 25px;
+    }
+
+    .login-panel {
+        padding: 38px 30px;
+    }
+}
+
+@media(max-width: 420px) {
+    .brand-panel,
+    .login-panel {
+        padding: 27px 22px;
+    }
+
+    .brand-content h1 {
+        font-size: 30px;
+    }
+
+    .login-heading h2 {
+        font-size: 26px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="page">
 
-  <div class="brand">
-    <div class="brand-icon">▶</div>
-    <h1>TUBER <span>GUIDE</span></h1>
-    <p>CREATOR WORKSPACE</p>
-  </div>
+    <section class="brand-panel">
 
-  <div class="card">
+        <div>
+            <div class="logo">TUBER<span> GUIDE</span></div>
+            <div class="logo-sub">CREATOR NETWORK</div>
+        </div>
 
-    <div class="tabs">
-      <button class="tab active" id="loginTab" type="button">Login</button>
-      <button class="tab" id="signupTab" type="button">Create Account</button>
-    </div>
+        <div class="brand-content">
 
-    <div id="message" class="message"></div>
+            <div class="tag">CREATOR PORTAL</div>
 
-    <form id="loginForm">
-      <h2 class="form-title">Welcome back!</h2>
-      <p class="form-description">
-        Sign in to access your TUBER GUIDE Creator Dashboard.
-      </p>
+            <h1>
+                Your Creator Journey.
+                <br>
+                <span>One Platform.</span>
+            </h1>
 
-      <div class="field">
-        <label for="loginEmail">EMAIL ADDRESS</label>
-        <input id="loginEmail" type="email" placeholder="Enter your registered email" autocomplete="email" required>
-      </div>
+            <p>
+                Welcome to your creator workspace. Explore opportunities,
+                manage your channel, track your progress and stay connected
+                with the TUBER GUIDE network.
+            </p>
 
-      <div class="field">
-        <label for="loginPassword">PASSWORD</label>
-        <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-      </div>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Your personal creator dashboard
+                </div>
 
-      <button class="forgot" type="button" id="forgotButton">Forgot password?</button>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Discover creator opportunities
+                </div>
 
-      <button class="submit-btn" type="submit" id="loginButton">Sign In</button>
-    </form>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Manage your channel and analytics
+                </div>
+            </div>
 
-    <form id="signupForm" style="display:none">
-      <h2 class="form-title">Create your account</h2>
-      <p class="form-description">
-        Use the email address registered by TUBER GUIDE Admin.
-      </p>
+        </div>
 
-      <div class="field">
-        <label for="signupEmail">REGISTERED EMAIL ADDRESS</label>
-        <input id="signupEmail" type="email" placeholder="Enter your registered email" autocomplete="email" required>
-      </div>
+        <div class="brand-footer">
+            © 2026 TUBER GUIDE. ALL RIGHTS RESERVED.
+        </div>
 
-      <div class="field">
-        <label for="signupPassword">CREATE PASSWORD</label>
-        <input id="signupPassword" type="password" placeholder="Minimum 8 characters" autocomplete="new-password" minlength="8" required>
-      </div>
+    </section>
 
-      <div class="field">
-        <label for="confirmPassword">CONFIRM PASSWORD</label>
-        <input id="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" minlength="8" required>
-      </div>
 
-      <button class="submit-btn" type="submit" id="signupButton">Create Creator Account</button>
-    </form>
+    <section class="login-panel">
 
-    <div class="note">
-      Secure creator access powered by Supabase Authentication.<br>
-      Only registered and active creators can access this workspace.
-    </div>
+        <div class="login-heading">
+            <h2 id="heading">Welcome Back!</h2>
+            <p id="subheading">
+                Sign in to access your creator workspace.
+            </p>
+        </div>
 
-  </div>
+        <div class="tabs">
+            <button class="tab active" id="loginTab" type="button"
+                onclick="showTab('login')">
+                Login
+            </button>
 
-  <a class="back-link" href="index.html">← Back to main portal</a>
+            <button class="tab" id="signupTab" type="button"
+                onclick="showTab('signup')">
+                Create Account
+            </button>
+        </div>
+
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your registered email"
+                    autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" required>
+            </div>
+
+            <a class="forgot" onclick="forgotPassword()">
+                Forgot Password?
+            </a>
+
+            <button class="submit-btn" id="loginButton" type="submit">
+                SIGN IN TO YOUR ACCOUNT
+            </button>
+
+        </form>
+
+
+        <form id="signupForm" class="hidden">
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="signupEmail"
+                    placeholder="Enter your registered email"
+                    autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Create Password</label>
+                <input type="password" id="signupPassword"
+                    placeholder="Minimum 8 characters"
+                    autocomplete="new-password"
+                    minlength="8" required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    minlength="8" required>
+            </div>
+
+            <button class="submit-btn" id="signupButton" type="submit">
+                CREATE CREATOR ACCOUNT
+            </button>
+
+        </form>
+
+
+        <div id="message" class="message"></div>
+
+        <div class="bottom-note">
+            Secure Creator Access · <span>Powered by TUBER GUIDE</span>
+        </div>
+
+    </section>
 
 </div>
 
+
 <script>
 const SUPABASE_URL = 'https://dhvmpzipfbdjndqxkhji.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO';
 
-const { createClient } = supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_KEY =
+'sb_publishable_gvpKEwuBx1KtBRsDNacvTw_epKH7EbO';
 
-const loginTab = document.getElementById('loginTab');
-const signupTab = document.getElementById('signupTab');
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
 const loginForm = document.getElementById('loginForm');
 const signupForm = document.getElementById('signupForm');
-const message = document.getElementById('message');
+const messageBox = document.getElementById('message');
 
-function showMessage(type, text) {
-  message.className = 'message ' + type;
-  message.textContent = text;
+
+function showMessage(message, type) {
+    messageBox.textContent = message;
+    messageBox.className = 'message ' + type;
 }
 
 function clearMessage() {
-  message.className = 'message';
-  message.textContent = '';
+    messageBox.textContent = '';
+    messageBox.className = 'message';
 }
 
-function setLoading(button, loading, text) {
-  button.disabled = loading;
-  button.textContent = loading ? 'Please wait...' : text;
+
+function showTab(tab) {
+    clearMessage();
+
+    const isLogin = tab === 'login';
+
+    loginForm.classList.toggle('hidden', !isLogin);
+    signupForm.classList.toggle('hidden', isLogin);
+
+    document.getElementById('loginTab')
+        .classList.toggle('active', isLogin);
+
+    document.getElementById('signupTab')
+        .classList.toggle('active', !isLogin);
+
+    document.getElementById('heading').textContent =
+        isLogin ? 'Welcome Back!' : 'Join TUBER GUIDE';
+
+    document.getElementById('subheading').textContent =
+        isLogin
+        ? 'Sign in to access your creator workspace.'
+        : 'Create your account using your registered email.';
 }
 
-function switchTab(mode) {
-  clearMessage();
 
-  const isLogin = mode === 'login';
-
-  loginForm.style.display = isLogin ? 'block' : 'none';
-  signupForm.style.display = isLogin ? 'none' : 'block';
-
-  loginTab.classList.toggle('active', isLogin);
-  signupTab.classList.toggle('active', !isLogin);
+function setLoading(buttonId, loading, originalText) {
+    const button = document.getElementById(buttonId);
+    button.disabled = loading;
+    button.textContent = loading ? 'PLEASE WAIT...' : originalText;
 }
 
-loginTab.addEventListener('click', () => switchTab('login'));
-signupTab.addEventListener('click', () => switchTab('signup'));
 
 async function verifyCreatorAndContinue() {
-  const { data: userData, error: userError } = await db.auth.getUser();
 
-  if (userError || !userData.user || !userData.user.email_confirmed_at) {
-    await db.auth.signOut();
-    showMessage('error', 'Please verify your email address before accessing the Creator Portal.');
-    return;
-  }
+    const { data: userData, error: userError } =
+        await db.auth.getUser();
 
-  const { data: creator, error } = await db
-    .from('creators')
-    .select('id, full_name, email, status')
-    .eq('auth_user_id', userData.user.id)
-    .maybeSingle();
+    if (userError || !userData.user) {
+        return;
+    }
 
-  if (error || !creator) {
-    await db.auth.signOut();
-    showMessage('error', 'Your creator account could not be verified. Please contact TUBER GUIDE Admin.');
-    return;
-  }
+    const user = userData.user;
 
-  if ((creator.status || '').trim().toLowerCase() !== 'active') {
-    await db.auth.signOut();
-    showMessage('error', 'Your creator account is not active. Please contact TUBER GUIDE Admin.');
-    return;
-  }
+    if (!user.email_confirmed_at) {
+        await db.auth.signOut();
+        showMessage(
+            'Please verify your email address using the confirmation link sent to your inbox.',
+            'error'
+        );
+        return;
+    }
 
-  window.location.replace('creator-dashboard.html');
+    const { data: creator, error } = await db
+        .from('creators')
+        .select('id, full_name, email, status')
+        .eq('auth_user_id', user.id)
+        .maybeSingle();
+
+    if (error || !creator) {
+        await db.auth.signOut();
+        showMessage(
+            'Your creator account could not be verified. Please contact the administrator.',
+            'error'
+        );
+        return;
+    }
+
+    if (
+        String(creator.status || '').trim().toLowerCase() !== 'active'
+    ) {
+        await db.auth.signOut();
+        showMessage(
+            'Your creator account is not active. Please contact the administrator.',
+            'error'
+        );
+        return;
+    }
+
+    window.location.replace('creator-dashboard.html');
 }
 
-loginForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  clearMessage();
 
-  const button = document.getElementById('loginButton');
-  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-  const password = document.getElementById('loginPassword').value;
+// LOGIN
 
-  setLoading(button, true, 'Sign In');
+loginForm.addEventListener('submit', async function(e) {
 
-  try {
-    const { error } = await db.auth.signInWithPassword({ email, password });
+    e.preventDefault();
+    clearMessage();
 
-    if (error) {
-      showMessage('error', error.message);
-      return;
-    }
+    const email = document.getElementById('loginEmail')
+        .value.trim();
 
-    await verifyCreatorAndContinue();
+    const password = document.getElementById('loginPassword')
+        .value;
 
-  } catch (error) {
-    showMessage('error', error.message || 'Unable to sign in. Please try again.');
-  } finally {
-    setLoading(button, false, 'Sign In');
-  }
-});
-
-signupForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  clearMessage();
-
-  const button = document.getElementById('signupButton');
-  const email = document.getElementById('signupEmail').value.trim().toLowerCase();
-  const password = document.getElementById('signupPassword').value;
-  const confirmPassword = document.getElementById('confirmPassword').value;
-
-  if (password.length < 8) {
-    showMessage('error', 'Password must contain at least 8 characters.');
-    return;
-  }
-
-  if (password !== confirmPassword) {
-    showMessage('error', 'Passwords do not match.');
-    return;
-  }
-
-  setLoading(button, true, 'Create Creator Account');
-
-  try {
-    const { data, error } = await db.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: window.location.origin + '/creator-login.html'
-      }
-    });
-
-    if (error) {
-      showMessage('error', error.message);
-      return;
-    }
-
-    if (data.session) {
-      await db.auth.signOut();
-    }
-
-    showMessage(
-      'success',
-      'Account registration submitted. Please check your email and click the verification link before signing in. If you do not receive an email, contact TUBER GUIDE Admin.'
+    setLoading(
+        'loginButton',
+        true,
+        'SIGN IN TO YOUR ACCOUNT'
     );
 
-    signupForm.reset();
+    try {
 
-  } catch (error) {
-    showMessage('error', error.message || 'Registration could not be completed.');
-  } finally {
-    setLoading(button, false, 'Create Creator Account');
-  }
+        const { error } = await db.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) throw error;
+
+        await verifyCreatorAndContinue();
+
+    } catch (error) {
+
+        showMessage(error.message, 'error');
+
+    } finally {
+
+        setLoading(
+            'loginButton',
+            false,
+            'SIGN IN TO YOUR ACCOUNT'
+        );
+
+    }
+
 });
 
-document.getElementById('forgotButton').addEventListener('click', async () => {
-  clearMessage();
 
-  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+// SIGNUP
 
-  if (!email) {
-    showMessage('error', 'Enter your email address first.');
-    return;
-  }
+signupForm.addEventListener('submit', async function(e) {
 
-  const { error } = await db.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + '/creator-login.html'
-  });
+    e.preventDefault();
+    clearMessage();
 
-  if (error) {
-    showMessage('error', error.message);
-  } else {
-    showMessage('success', 'If an account exists for this email, a password reset link will be sent.');
-  }
+    const email = document.getElementById('signupEmail')
+        .value.trim();
+
+    const password = document.getElementById('signupPassword')
+        .value;
+
+    const confirmPassword =
+        document.getElementById('confirmPassword').value;
+
+    if (password.length < 8) {
+        showMessage(
+            'Password must contain at least 8 characters.',
+            'error'
+        );
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showMessage(
+            'Passwords do not match.',
+            'error'
+        );
+        return;
+    }
+
+    setLoading(
+        'signupButton',
+        true,
+        'CREATE CREATOR ACCOUNT'
+    );
+
+    try {
+
+        const { data, error } = await db.auth.signUp({
+
+            email,
+            password,
+
+            options: {
+                emailRedirectTo:
+                    window.location.origin + '/creator-login.html'
+            }
+
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+            await db.auth.signOut();
+        }
+
+        showMessage(
+            'Registration submitted successfully. Please check your email and click the confirmation link before logging in. Your account must also have an active creator record registered by the administrator.',
+            'success'
+        );
+
+        signupForm.reset();
+
+    } catch (error) {
+
+        showMessage(error.message, 'error');
+
+    } finally {
+
+        setLoading(
+            'signupButton',
+            false,
+            'CREATE CREATOR ACCOUNT'
+        );
+
+    }
+
 });
 
-async function checkExistingSession() {
-  const { data } = await db.auth.getSession();
 
-  if (data.session) {
-    await verifyCreatorAndContinue();
-  }
+// FORGOT PASSWORD
+
+async function forgotPassword() {
+
+    clearMessage();
+
+    const email = document.getElementById('loginEmail')
+        .value.trim();
+
+    if (!email) {
+        showMessage(
+            'Please enter your registered email address first.',
+            'error'
+        );
+        return;
+    }
+
+    try {
+
+        const { error } = await db.auth
+            .resetPasswordForEmail(email, {
+
+                redirectTo:
+                    window.location.origin + '/creator-login.html'
+
+            });
+
+        if (error) throw error;
+
+        showMessage(
+            'If an account exists for this email, a password recovery link will be sent.',
+            'success'
+        );
+
+    } catch (error) {
+
+        showMessage(error.message, 'error');
+
+    }
+
 }
 
-checkExistingSession();
+
+// CHECK EXISTING SESSION
+
+(async function checkExistingSession() {
+
+    const { data } = await db.auth.getSession();
+
+    if (data.session) {
+        await verifyCreatorAndContinue();
+    }
+
+})();
+
 </script>
 
 </body>
