@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
@@ -431,6 +431,28 @@ a { color:inherit; text-decoration:none; }
 
 .primary-btn:hover { filter:brightness(1.1); }
 
+.logout-action {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:rgba(237,38,52,.12);
+  color:#ff7b83;
+  border:1px solid rgba(237,38,52,.28);
+  border-radius:9px;
+  padding:9px 13px;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.logout-action:hover {
+  background:rgba(237,38,52,.2);
+  border-color:rgba(237,38,52,.5);
+}
+
+.logout-action i { width:16px; height:16px; }
+
 .placeholder-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -535,9 +557,10 @@ a { color:inherit; text-decoration:none; }
         <small>Welcome to TUBER GUIDE</small>
       </div>
     </div>
-    <a href="index.html" class="nav-link logout">
+
+    <button type="button" class="nav-link logout" data-creator-logout>
       <i data-lucide="log-out"></i> Logout
-    </a>
+    </button>
   </div>
 </aside>
 
@@ -548,13 +571,19 @@ a { color:inherit; text-decoration:none; }
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
         <i data-lucide="menu"></i>
       </button>
+
       <div class="page-heading">
         <h1 id="pageTitle">Creator Dashboard</h1>
         <p id="pageSubtitle">Your creator workspace at a glance.</p>
       </div>
     </div>
+
     <div class="top-actions">
       <span class="status-pill">● CREATOR PORTAL</span>
+
+      <button type="button" class="logout-action" data-creator-logout>
+        <i data-lucide="log-out"></i> Logout
+      </button>
     </div>
   </header>
 
@@ -649,6 +678,7 @@ a { color:inherit; text-decoration:none; }
     </div>
 
     <h3 class="section-title">Recent Activity</h3>
+
     <div class="panel">
       <div class="empty-state">
         <div class="empty-icon"><i data-lucide="activity"></i></div>
@@ -663,12 +693,14 @@ a { color:inherit; text-decoration:none; }
     <div class="page-card">
       <h3>Explore Videos</h3>
       <p>Discover YouTube videos through the TUBER GUIDE creator workspace. Video search and embedded playback will be connected in a later development step.</p>
+
       <div class="placeholder-grid">
         <div class="placeholder-item">
           <i data-lucide="search"></i>
           <h4>Video Discovery</h4>
           <p>Search videos by keyword, title or category.</p>
         </div>
+
         <div class="placeholder-item">
           <i data-lucide="play-circle"></i>
           <h4>Embedded Player</h4>
@@ -683,18 +715,22 @@ a { color:inherit; text-decoration:none; }
     <div class="page-card">
       <h3>My YouTube Channel</h3>
       <p>Connect your Google account to identify and display your YouTube channel.</p>
+
       <div class="info-row">
         <i data-lucide="user-round"></i>
         <div><strong>Channel Name</strong><small>Not connected</small></div>
       </div>
+
       <div class="info-row">
         <i data-lucide="link"></i>
         <div><strong>Channel URL</strong><small>Will appear after connection</small></div>
       </div>
+
       <div class="info-row">
         <i data-lucide="users"></i>
         <div><strong>Subscribers</strong><small>Available after authorized connection</small></div>
       </div>
+
       <p style="margin-top:15px">Google OAuth connection will be developed in a later step.</p>
     </div>
   </section>
@@ -704,22 +740,26 @@ a { color:inherit; text-decoration:none; }
     <div class="page-card">
       <h3>My Analytics</h3>
       <p>Your authorized YouTube channel performance will be displayed here after connecting your account and granting the required permissions.</p>
+
       <div class="placeholder-grid">
         <div class="placeholder-item">
           <i data-lucide="eye"></i>
           <h4>Channel Views</h4>
           <p>Authorized channel view statistics.</p>
         </div>
+
         <div class="placeholder-item">
           <i data-lucide="clock"></i>
           <h4>Watch Time</h4>
           <p>Eligible channel watch-time metrics.</p>
         </div>
+
         <div class="placeholder-item">
           <i data-lucide="users"></i>
           <h4>Subscribers Gained</h4>
           <p>Available subscriber performance metrics.</p>
         </div>
+
         <div class="placeholder-item">
           <i data-lucide="trending-up"></i>
           <h4>Video Performance</h4>
@@ -734,12 +774,14 @@ a { color:inherit; text-decoration:none; }
     <div class="page-card">
       <h3>Campaign Marketplace</h3>
       <p>Discover brand opportunities and independent creator assignments. Campaign applications, deliverables and approvals will be managed here.</p>
+
       <div class="placeholder-grid">
         <div class="placeholder-item">
           <i data-lucide="compass"></i>
           <h4>Discover Campaigns</h4>
           <p>Browse available brand and creator opportunities.</p>
         </div>
+
         <div class="placeholder-item">
           <i data-lucide="clipboard-check"></i>
           <h4>My Applications</h4>
@@ -754,22 +796,26 @@ a { color:inherit; text-decoration:none; }
     <div class="page-card">
       <h3>My Wallet</h3>
       <p>Track your eligible campaign earnings and payment records.</p>
+
       <div class="placeholder-grid">
         <div class="placeholder-item">
           <i data-lucide="wallet"></i>
           <h4>Available Balance</h4>
           <p>Your approved and available earnings.</p>
         </div>
+
         <div class="placeholder-item">
           <i data-lucide="hourglass"></i>
           <h4>Pending Payments</h4>
           <p>Payments awaiting campaign approval.</p>
         </div>
+
         <div class="placeholder-item">
           <i data-lucide="receipt"></i>
           <h4>Payment History</h4>
           <p>Your completed payment records.</p>
         </div>
+
         <div class="placeholder-item">
           <i data-lucide="landmark"></i>
           <h4>Payout Requests</h4>
@@ -784,17 +830,33 @@ a { color:inherit; text-decoration:none; }
     <div class="page-card">
       <h3>My Profile</h3>
       <p>Your registered creator information will be displayed here.</p>
+
       <div class="info-row">
         <i data-lucide="user"></i>
         <div><strong>Full Name</strong><small>Creator account information</small></div>
       </div>
+
       <div class="info-row">
         <i data-lucide="mail"></i>
         <div><strong>Email Address</strong><small>Registered email address</small></div>
       </div>
+
       <div class="info-row">
         <i data-lucide="phone"></i>
         <div><strong>Phone Number</strong><small>Registered contact number</small></div>
+      </div>
+
+      <!-- ACCOUNT LOGOUT -->
+      <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border)">
+        <h3 style="font-family:'Outfit',sans-serif;font-size:15px;margin-bottom:8px">Account</h3>
+
+        <p style="color:var(--muted);font-size:11px;line-height:1.6;margin-bottom:12px">
+          Sign out securely from your TUBER GUIDE creator account.
+        </p>
+
+        <button type="button" class="logout-action" data-creator-logout>
+          <i data-lucide="log-out"></i> Logout from Creator Account
+        </button>
       </div>
     </div>
   </section>
@@ -804,14 +866,17 @@ a { color:inherit; text-decoration:none; }
     <div class="page-card">
       <h3>Settings</h3>
       <p>Manage your creator account preferences and connected services.</p>
+
       <div class="info-row">
         <i data-lucide="shield-check"></i>
         <div><strong>Account Security</strong><small>Account authentication and security settings.</small></div>
       </div>
+
       <div class="info-row">
         <i data-lucide="youtube"></i>
         <div><strong>YouTube Connection</strong><small>Manage authorized YouTube access.</small></div>
       </div>
+
       <div class="info-row">
         <i data-lucide="bell"></i>
         <div><strong>Notifications</strong><small>Creator account notifications.</small></div>
@@ -831,6 +896,44 @@ const sections = document.querySelectorAll('.section');
 const pageTitle = document.getElementById('pageTitle');
 const pageSubtitle = document.getElementById('pageSubtitle');
 const sidebar = document.getElementById('sidebar');
+
+// Supabase authentication client
+const supabaseClient = window.supabase.createClient(
+  'https://dhvmpzipfbdjndqxkhji.supabase.co',
+  'sb_publishable_gvpKEwuBx1KtBRsDNacvTw_epKH7EbO'
+);
+
+// All Logout buttons sign out the same creator session
+document.querySelectorAll('[data-creator-logout]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const logoutButtons = document.querySelectorAll('[data-creator-logout]');
+
+    logoutButtons.forEach(item => {
+      item.disabled = true;
+      item.style.opacity = '0.6';
+      item.style.pointerEvents = 'none';
+    });
+
+    try {
+      const { error } = await supabaseClient.auth.signOut();
+
+      if (error) {
+        throw error;
+      }
+
+      window.location.replace('creator-login.html');
+
+    } catch (error) {
+      alert('Logout failed: ' + error.message);
+
+      logoutButtons.forEach(item => {
+        item.disabled = false;
+        item.style.opacity = '1';
+        item.style.pointerEvents = '';
+      });
+    }
+  });
+});
 
 const pageInfo = {
   dashboard: ['Creator Dashboard','Your creator workspace at a glance.'],
