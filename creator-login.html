@@ -7,6 +7,7 @@
 <title>Creator Login | TUBER GUIDE</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,8 +56,6 @@ body {
     box-shadow: 0 30px 100px rgba(0,0,0,.48);
     backdrop-filter: blur(20px);
 }
-
-/* LEFT BRAND PANEL */
 
 .brand-panel {
     padding: 55px 48px;
@@ -174,10 +173,8 @@ body {
     z-index: 1;
 }
 
-/* RIGHT LOGIN PANEL */
-
 .login-panel {
-    padding: 55px 55px;
+    padding: 55px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -423,6 +420,7 @@ body {
             </p>
 
             <div class="features">
+
                 <div class="feature">
                     <div class="feature-icon">✓</div>
                     Your personal creator dashboard
@@ -437,6 +435,7 @@ body {
                     <div class="feature-icon">✓</div>
                     Manage your channel and analytics
                 </div>
+
             </div>
 
         </div>
@@ -458,17 +457,21 @@ body {
         </div>
 
         <div class="tabs">
-            <button class="tab active" id="loginTab" type="button"
-                onclick="showTab('login')">
+
+            <button class="tab active" id="loginTab"
+                type="button" onclick="showTab('login')">
                 Login
             </button>
 
-            <button class="tab" id="signupTab" type="button"
-                onclick="showTab('signup')">
+            <button class="tab" id="signupTab"
+                type="button" onclick="showTab('signup')">
                 Create Account
             </button>
+
         </div>
 
+
+        <!-- LOGIN FORM -->
 
         <form id="loginForm">
 
@@ -496,6 +499,8 @@ body {
 
         </form>
 
+
+        <!-- SIGNUP FORM -->
 
         <form id="signupForm" class="hidden">
 
@@ -541,9 +546,14 @@ body {
 
 
 <script>
-const SUPABASE_URL = 'https://dhvmpzipfbdjndqxkhji.supabase.co';
 
-const SUPABASE_KEY = 'sb_publishable_gvpKEwuBxK1tBRsDNacvTw_epKH7EbO';
+// SUPABASE CONNECTION
+
+const SUPABASE_URL =
+'https://dhvmpzipfbdjndqxkhji.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_gvpKEwuBx1KtBRsDNacvTw_epKH7EbO';
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
@@ -556,6 +566,8 @@ const signupForm = document.getElementById('signupForm');
 const messageBox = document.getElementById('message');
 
 
+// MESSAGE FUNCTIONS
+
 function showMessage(message, type) {
     messageBox.textContent = message;
     messageBox.className = 'message ' + type;
@@ -567,7 +579,10 @@ function clearMessage() {
 }
 
 
+// SWITCH LOGIN / SIGNUP TABS
+
 function showTab(tab) {
+
     clearMessage();
 
     const isLogin = tab === 'login';
@@ -591,12 +606,21 @@ function showTab(tab) {
 }
 
 
+// BUTTON LOADING
+
 function setLoading(buttonId, loading, originalText) {
+
     const button = document.getElementById(buttonId);
+
     button.disabled = loading;
-    button.textContent = loading ? 'PLEASE WAIT...' : originalText;
+
+    button.textContent = loading
+        ? 'PLEASE WAIT...'
+        : originalText;
 }
 
+
+// VERIFY CREATOR ACCOUNT
 
 async function verifyCreatorAndContinue() {
 
@@ -609,15 +633,6 @@ async function verifyCreatorAndContinue() {
 
     const user = userData.user;
 
-    if (!user.email_confirmed_at) {
-        await db.auth.signOut();
-        showMessage(
-            'Please verify your email address using the confirmation link sent to your inbox.',
-            'error'
-        );
-        return;
-    }
-
     const { data: creator, error } = await db
         .from('creators')
         .select('id, full_name, email, status')
@@ -625,22 +640,28 @@ async function verifyCreatorAndContinue() {
         .maybeSingle();
 
     if (error || !creator) {
+
         await db.auth.signOut();
+
         showMessage(
             'Your creator account could not be verified. Please contact the administrator.',
             'error'
         );
+
         return;
     }
 
     if (
         String(creator.status || '').trim().toLowerCase() !== 'active'
     ) {
+
         await db.auth.signOut();
+
         showMessage(
             'Your creator account is not active. Please contact the administrator.',
             'error'
         );
+
         return;
     }
 
@@ -648,11 +669,12 @@ async function verifyCreatorAndContinue() {
 }
 
 
-// LOGIN
+// LOGIN PROCESS
 
 loginForm.addEventListener('submit', async function(e) {
 
     e.preventDefault();
+
     clearMessage();
 
     const email = document.getElementById('loginEmail')
@@ -674,7 +696,9 @@ loginForm.addEventListener('submit', async function(e) {
             password
         });
 
-        if (error) throw error;
+        if (error) {
+            throw error;
+        }
 
         await verifyCreatorAndContinue();
 
@@ -695,11 +719,12 @@ loginForm.addEventListener('submit', async function(e) {
 });
 
 
-// SIGNUP
+// CREATE CREATOR ACCOUNT
 
 signupForm.addEventListener('submit', async function(e) {
 
     e.preventDefault();
+
     clearMessage();
 
     const email = document.getElementById('signupEmail')
@@ -711,21 +736,28 @@ signupForm.addEventListener('submit', async function(e) {
     const confirmPassword =
         document.getElementById('confirmPassword').value;
 
+
     if (password.length < 8) {
+
         showMessage(
             'Password must contain at least 8 characters.',
             'error'
         );
+
         return;
     }
 
+
     if (password !== confirmPassword) {
+
         showMessage(
             'Passwords do not match.',
             'error'
         );
+
         return;
     }
+
 
     setLoading(
         'signupButton',
@@ -733,32 +765,63 @@ signupForm.addEventListener('submit', async function(e) {
         'CREATE CREATOR ACCOUNT'
     );
 
+
     try {
 
         const { data, error } = await db.auth.signUp({
 
-            email,
-            password,
+            email: email,
 
-            options: {
-                emailRedirectTo:
-                    window.location.origin + '/creator-login.html'
-            }
+            password: password
 
         });
 
-        if (error) throw error;
 
-        if (data.session) {
-            await db.auth.signOut();
+        if (error) {
+            throw error;
         }
 
+
+        // WITH EMAIL CONFIRMATION DISABLED,
+        // SUPABASE SHOULD RETURN AN ACTIVE SESSION.
+
+        if (!data.session || !data.user) {
+
+            throw new Error(
+                'Account registration did not complete. Please contact the administrator.'
+            );
+
+        }
+
+
+        // SIGN OUT AFTER REGISTRATION.
+        // CREATOR MUST LOG IN MANUALLY.
+
+        await db.auth.signOut();
+
+
+        // CLEAR SIGNUP FORM
+
+        signupForm.reset();
+
+
+        // AUTOMATICALLY RETURN TO LOGIN
+
+        showTab('login');
+
+
+        // FILL REGISTERED EMAIL
+
+        document.getElementById('loginEmail').value = email;
+
+
+        // SUCCESS MESSAGE
+
         showMessage(
-            'Registration submitted successfully. Please check your email and click the confirmation link before logging in. Your account must also have an active creator record registered by the administrator.',
+            'Account created successfully! Please log in using your newly created password.',
             'success'
         );
 
-        signupForm.reset();
 
     } catch (error) {
 
@@ -787,12 +850,15 @@ async function forgotPassword() {
         .value.trim();
 
     if (!email) {
+
         showMessage(
             'Please enter your registered email address first.',
             'error'
         );
+
         return;
     }
+
 
     try {
 
@@ -804,7 +870,9 @@ async function forgotPassword() {
 
             });
 
-        if (error) throw error;
+        if (error) {
+            throw error;
+        }
 
         showMessage(
             'If an account exists for this email, a password recovery link will be sent.',
@@ -824,10 +892,12 @@ async function forgotPassword() {
 
 (async function checkExistingSession() {
 
-    const { data } = await db.auth.getSession();
+    const { data, error } = await db.auth.getSession();
 
-    if (data.session) {
+    if (!error && data.session) {
+
         await verifyCreatorAndContinue();
+
     }
 
 })();
