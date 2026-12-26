@@ -431,6 +431,11 @@ a { color:inherit; text-decoration:none; }
 
 .primary-btn:hover { filter:brightness(1.1); }
 
+.primary-btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
 .logout-action {
   display:inline-flex;
   align-items:center;
@@ -711,78 +716,75 @@ a { color:inherit; text-decoration:none; }
   </section>
 
   <!-- CHANNEL -->
-  
-<!-- CHANNEL -->
-<section class="section" id="channel">
-  <div class="page-card">
-    <h3>My YouTube Channel</h3>
-    <p>
-      Securely connect your Google account to access your
-      authorized YouTube channel information and analytics.
-    </p>
+  <section class="section" id="channel">
+    <div class="page-card">
+      <h3>My YouTube Channel</h3>
+      <p>
+        Securely connect your Google account to access your
+        authorized YouTube channel information and analytics.
+      </p>
 
-    <div id="googleConnectionStatus"
-         style="margin-top:20px;padding:16px;
-         background:rgba(255,255,255,.025);
-         border:1px solid var(--border);
-         border-radius:12px;">
+      <div id="googleConnectionStatus"
+           style="margin-top:20px;padding:16px;
+           background:rgba(255,255,255,.025);
+           border:1px solid var(--border);
+           border-radius:12px;">
 
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="stat-icon">
-          <i data-lucide="youtube"></i>
-        </div>
-        <div>
-          <strong style="font-size:13px;">Google Account</strong>
-          <div id="googleStatusText"
-               style="font-size:11px;color:var(--muted);margin-top:5px;">
-            Checking connection...
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="stat-icon">
+            <i data-lucide="youtube"></i>
+          </div>
+          <div>
+            <strong style="font-size:13px;">Google Account</strong>
+            <div id="googleStatusText"
+                 style="font-size:11px;color:var(--muted);margin-top:5px;">
+              Checking connection...
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="info-row">
-      <i data-lucide="mail"></i>
-      <div>
-        <strong>Google Email</strong>
-        <small id="googleEmail">Not connected</small>
+      <div class="info-row">
+        <i data-lucide="mail"></i>
+        <div>
+          <strong>Google Email</strong>
+          <small id="googleEmail">Not connected</small>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <i data-lucide="radio-tower"></i>
+        <div>
+          <strong>Channel Name</strong>
+          <small id="youtubeChannelName">Not connected</small>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <i data-lucide="link"></i>
+        <div>
+          <strong>Channel URL</strong>
+          <small id="youtubeChannelUrl">Not connected</small>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <button type="button"
+                class="primary-btn"
+                id="connectGoogleBtn">
+          <i data-lucide="youtube"></i>
+          Connect Google Account
+        </button>
+
+        <p id="googleConnectionMessage"
+           style="font-size:11px;color:var(--muted);
+           margin-top:12px;line-height:1.6;">
+          Your Google credentials will be handled securely
+          by TUBER GUIDE.
+        </p>
       </div>
     </div>
-
-    <div class="info-row">
-      <i data-lucide="radio-tower"></i>
-      <div>
-        <strong>Channel Name</strong>
-        <small id="youtubeChannelName">Not connected</small>
-      </div>
-    </div>
-
-    <div class="info-row">
-      <i data-lucide="link"></i>
-      <div>
-        <strong>Channel URL</strong>
-        <small id="youtubeChannelUrl">Not connected</small>
-      </div>
-    </div>
-
-    <div style="margin-top:20px;">
-      <button type="button"
-              class="primary-btn"
-              id="connectGoogleBtn">
-        <i data-lucide="youtube"></i>
-        Connect Google Account
-      </button>
-
-      <p id="googleConnectionMessage"
-         style="font-size:11px;color:var(--muted);
-         margin-top:12px;line-height:1.6;">
-        Your Google credentials will be handled securely
-        by TUBER GUIDE.
-      </p>
-    </div>
-
-  </div>
-</section>
+  </section>
 
   <!-- ANALYTICS -->
   <section class="section" id="analytics">
@@ -1032,6 +1034,157 @@ document.addEventListener('click', event => {
     sidebar.classList.remove('open');
   }
 });
+
+
+// ==========================================
+// TUBER GUIDE - GOOGLE / YOUTUBE CONNECTION
+// ==========================================
+
+const googleConnectBtn = document.getElementById("connectGoogleBtn");
+const googleStatusText = document.getElementById("googleStatusText");
+const googleEmail = document.getElementById("googleEmail");
+const youtubeChannelName = document.getElementById("youtubeChannelName");
+const youtubeChannelUrl = document.getElementById("youtubeChannelUrl");
+const googleConnectionMessage = document.getElementById("googleConnectionMessage");
+
+function showGoogleMessage(message, isError = false) {
+    googleConnectionMessage.textContent = message;
+    googleConnectionMessage.style.color = isError
+        ? "#ff6b6b"
+        : "var(--muted)";
+}
+
+
+// Check Google connection status
+async function loadGoogleConnectionStatus() {
+    try {
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+            googleStatusText.textContent = "Please log in again.";
+            return;
+        }
+
+        const response = await fetch("/api/google/status", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + sessionData.session.access_token
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Unable to check connection.");
+        }
+
+        if (result.connected) {
+            const connection = result.connection || result;
+
+            googleStatusText.textContent = "Connected successfully";
+            googleStatusText.style.color = "#35d07f";
+
+            googleEmail.textContent =
+                connection.google_email || "Connected";
+
+            youtubeChannelName.textContent =
+                connection.youtube_channel_title || "Channel information unavailable";
+
+            const channelId = connection.youtube_channel_id;
+
+            youtubeChannelUrl.textContent = channelId
+                ? "https://www.youtube.com/channel/" + channelId
+                : "Not available";
+
+            showGoogleMessage("Your Google account is securely connected.");
+
+        } else {
+            googleStatusText.textContent = "Not connected";
+            googleStatusText.style.color = "var(--muted)";
+
+            googleEmail.textContent = "Not connected";
+            youtubeChannelName.textContent = "Not connected";
+            youtubeChannelUrl.textContent = "Not connected";
+        }
+
+    } catch (error) {
+        console.error("Google status error:", error);
+        googleStatusText.textContent = "Unable to check connection";
+        showGoogleMessage(error.message, true);
+    }
+}
+
+
+// Connect Google button
+if (googleConnectBtn) {
+    googleConnectBtn.addEventListener("click", async function () {
+        try {
+            googleConnectBtn.disabled = true;
+            googleConnectBtn.textContent = "Connecting...";
+
+            showGoogleMessage("Preparing secure Google connection...");
+
+            const { data: sessionData, error: sessionError } =
+                await supabaseClient.auth.getSession();
+
+            if (sessionError || !sessionData.session) {
+                throw new Error("Please log in again.");
+            }
+
+            const response = await fetch("/api/google/connect", {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + sessionData.session.access_token,
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.url) {
+                throw new Error(result.error || "Could not start Google connection.");
+            }
+
+            window.location.assign(result.url);
+
+        } catch (error) {
+            console.error("Google connection error:", error);
+            showGoogleMessage(error.message, true);
+
+            googleConnectBtn.disabled = false;
+            googleConnectBtn.innerHTML =
+                '<i data-lucide="youtube"></i> Connect Google Account';
+
+            lucide.createIcons();
+        }
+    });
+}
+
+
+// Handle return from Google OAuth
+const googleParams = new URLSearchParams(window.location.search);
+const googleResult = googleParams.get("google");
+
+if (googleResult === "success") {
+    showGoogleMessage("Google account connected successfully!");
+} else if (googleResult === "denied") {
+    showGoogleMessage("Google connection was cancelled.", true);
+} else if (googleResult === "error") {
+    showGoogleMessage("Google connection failed. Please try again.", true);
+}
+
+if (googleResult) {
+    window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+    );
+}
+
+
+// Load connection status when page opens
+loadGoogleConnectionStatus();
 
 lucide.createIcons();
 </script>
