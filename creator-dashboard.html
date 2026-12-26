@@ -711,29 +711,78 @@ a { color:inherit; text-decoration:none; }
   </section>
 
   <!-- CHANNEL -->
-  <section class="section" id="channel">
-    <div class="page-card">
-      <h3>My YouTube Channel</h3>
-      <p>Connect your Google account to identify and display your YouTube channel.</p>
+  
+<!-- CHANNEL -->
+<section class="section" id="channel">
+  <div class="page-card">
+    <h3>My YouTube Channel</h3>
+    <p>
+      Securely connect your Google account to access your
+      authorized YouTube channel information and analytics.
+    </p>
 
-      <div class="info-row">
-        <i data-lucide="user-round"></i>
-        <div><strong>Channel Name</strong><small>Not connected</small></div>
+    <div id="googleConnectionStatus"
+         style="margin-top:20px;padding:16px;
+         background:rgba(255,255,255,.025);
+         border:1px solid var(--border);
+         border-radius:12px;">
+
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="stat-icon">
+          <i data-lucide="youtube"></i>
+        </div>
+        <div>
+          <strong style="font-size:13px;">Google Account</strong>
+          <div id="googleStatusText"
+               style="font-size:11px;color:var(--muted);margin-top:5px;">
+            Checking connection...
+          </div>
+        </div>
       </div>
-
-      <div class="info-row">
-        <i data-lucide="link"></i>
-        <div><strong>Channel URL</strong><small>Will appear after connection</small></div>
-      </div>
-
-      <div class="info-row">
-        <i data-lucide="users"></i>
-        <div><strong>Subscribers</strong><small>Available after authorized connection</small></div>
-      </div>
-
-      <p style="margin-top:15px">Google OAuth connection will be developed in a later step.</p>
     </div>
-  </section>
+
+    <div class="info-row">
+      <i data-lucide="mail"></i>
+      <div>
+        <strong>Google Email</strong>
+        <small id="googleEmail">Not connected</small>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <i data-lucide="radio-tower"></i>
+      <div>
+        <strong>Channel Name</strong>
+        <small id="youtubeChannelName">Not connected</small>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <i data-lucide="link"></i>
+      <div>
+        <strong>Channel URL</strong>
+        <small id="youtubeChannelUrl">Not connected</small>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button type="button"
+              class="primary-btn"
+              id="connectGoogleBtn">
+        <i data-lucide="youtube"></i>
+        Connect Google Account
+      </button>
+
+      <p id="googleConnectionMessage"
+         style="font-size:11px;color:var(--muted);
+         margin-top:12px;line-height:1.6;">
+        Your Google credentials will be handled securely
+        by TUBER GUIDE.
+      </p>
+    </div>
+
+  </div>
+</section>
 
   <!-- ANALYTICS -->
   <section class="section" id="analytics">
